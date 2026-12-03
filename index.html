@@ -131,6 +131,41 @@
   .btn95, .btn95:visited { display: block; margin-top: 10px; padding: 6px 12px; text-align: center; font-weight: bold; color: #000; text-decoration: none;
                            background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
   .btn95:active { border-color: #404040 #fff #fff #404040; }
+  /* THE Yuuri: snowy scene with WordArt, like the Sab Wiki userpage */
+  .yuuri-scene {
+    position: relative; overflow: hidden; height: 280px; padding: 0 !important; display: grid; place-items: center;
+    background: linear-gradient(rgba(8, 32, 65, .35), rgba(8, 32, 65, .6)),
+                url("https://static.wikia.nocookie.net/stealabr/images/b/b0/SNACKBREAKKK%21%21%21.jpg/revision/latest?cb=20260530171822") center / cover,
+                linear-gradient(#c9d8e6, #eef4fa 60%, #b7c8d8); /* plain snowy sky if the photo can't load */
+  }
+  .yuuri-ring { position: relative; display: block; width: 170px; height: 170px; border-radius: 50%; padding: 5px;
+                background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(120,220,255,.6) 45%, rgba(20,90,160,.8));
+                box-shadow: 0 0 28px var(--glow), 0 8px 24px rgba(0,0,0,.5); }
+  .yuuri-ring img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .yuuri-ring::after { content: ""; position: absolute; inset: 5px 5px 50% 5px; border-radius: 80px 80px 40% 40%; pointer-events: none;
+                       background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,0)); }
+  .wordart {
+    position: absolute; top: 34px; right: 6%; z-index: 2; pointer-events: none; transform: rotate(16deg) skewX(-8deg);
+    font: 900 46px/1 Impact, "Arial Black", sans-serif; letter-spacing: 1px;
+    background: linear-gradient(90deg, #ffe600, #7dff3a 30%, #20c4ff 60%, #a64dff 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(2px 2px 0 #1a1a1a) drop-shadow(4px 4px 0 rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,255,255,.5));
+  }
+  /* falling snow: two tiled dot layers drifting down at different speeds (one tile per loop, so it never jumps) */
+  .yuuri-scene::before, .yuuri-scene::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .yuuri-scene::before {
+    background-image: radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 60%), radial-gradient(2px 2px at 90px 70px, #fff 50%, transparent 60%),
+                      radial-gradient(1.5px 1.5px at 140px 20px, #fff 50%, transparent 60%), radial-gradient(2px 2px at 50px 120px, #fff 50%, transparent 60%),
+                      radial-gradient(1.5px 1.5px at 120px 140px, #fff 50%, transparent 60%), radial-gradient(2px 2px at 10px 95px, #fff 50%, transparent 60%);
+    background-size: 160px 160px; opacity: .85; animation: snowfall 9s linear infinite;
+  }
+  .yuuri-scene::after {
+    background-image: radial-gradient(3px 3px at 40px 60px, #fff 50%, transparent 60%), radial-gradient(4px 4px at 170px 30px, #fff 50%, transparent 60%),
+                      radial-gradient(3px 3px at 110px 170px, #fff 50%, transparent 60%), radial-gradient(3.5px 3.5px at 200px 120px, #fff 50%, transparent 60%);
+    background-size: 230px 230px; opacity: .9; filter: blur(.6px); animation: snowfall-big 14s linear infinite;
+  }
+  @keyframes snowfall { to { background-position: 0 160px; } }
+  @keyframes snowfall-big { to { background-position: 230px 230px; } }
   .positions { list-style: none; padding: 0 !important; }
   .positions li { padding: 4px 0; }
   .avatar { float: right; width: 110px; height: 110px; margin: 0 0 8px 14px; border-radius: 50%;
@@ -177,7 +212,7 @@
   ::selection { background: #3cc4ff; color: #021; }
 
   @media (prefers-reduced-motion: reduce) {
-    .bubbles span, .win { animation: none; }
+    .bubbles span, .win, .yuuri-scene::before, .yuuri-scene::after { animation: none; }
   }
 </style>
 </head>
@@ -205,6 +240,7 @@
         <li><a href="#stats">stats</a></li>
         <li><a href="#about">about me</a></li>
         <li><a href="#positions">positions</a></li>
+        <li><a href="#yuuri">the yuuri</a></li>
         <li><a href="#discordcard">discord</a></li>
         <li><a href="#meimei">meimei gallery</a></li>
         <li><a href="#interests">interests</a></li>
@@ -279,6 +315,16 @@
         <li>🎾 <b>Co-Founder</b> @ Nostradamus Tennis Algorithms</li>
         <li>🛡️ <b>Mod</b> @ <a href="https://stealabrainrot.fandom.com/wiki/User:DarknessoDragonz">Sab Wiki</a> (2k+)</li>
       </ul></div>
+    </section>
+
+    <section class="win" id="yuuri">
+      <h2>THE Yuuri ❄️</h2>
+      <div class="body yuuri-scene">
+        <a class="yuuri-ring" href="https://stealabrainrot.fandom.com/wiki/User:DarknessoDragonz" target="_blank" rel="noopener" title="my Sab Wiki userpage">
+          <img src="https://static.wikia.nocookie.net/fcd7c114-3f00-43ca-b52a-0511a32c6edd/thumbnail/width/400/height/400" alt="Yuuri, my profile picture">
+        </a>
+        <span class="wordart" aria-hidden="true">THE Yuuri</span>
+      </div>
     </section>
 
     <section class="win" id="meimei">
