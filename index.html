@@ -294,9 +294,8 @@
     <section class="win">
       <h2>Visits</h2>
       <div class="body">
-        <!-- shortcut: counts visits from this browser only (localStorage); swap in a real hit counter service if you want site-wide numbers -->
-        <p style="margin:0 0 6px">you've been here</p>
-        <span class="counter" id="count">000000</span>
+        <p style="margin:0 0 6px">this page has been visited</p>
+        <span class="counter" id="count">------</span>
         <p style="margin:6px 0 0">times!</p>
       </div>
     </section>
@@ -428,9 +427,17 @@
 <footer>made with ♥ &nbsp;·&nbsp; © <span id="year"></span></footer>
 
 <script>
-  const n = (Number(localStorage.getItem("visits")) || 0) + 1;
-  localStorage.setItem("visits", n);
-  document.getElementById("count").textContent = String(n).padStart(6, "0");
+  // site-wide counter on abacus (free, no key); a tab counts once, so reloads don't inflate it
+  // shortcut: relies on a free third-party service, if it ever dies the counter just stays "------"
+  const counted = sessionStorage.getItem("counted");
+  fetch(`https://abacus.jasoncameron.dev/${counted ? "get" : "hit"}/pawserssite/visits`)
+    .then(r => r.json())
+    .then(d => {
+      if (typeof d.value !== "number") return;
+      sessionStorage.setItem("counted", "1");
+      document.getElementById("count").textContent = String(d.value).padStart(6, "0");
+    })
+    .catch(() => {});
   document.getElementById("year").textContent = new Date().getFullYear();
   // clock.exe
   const clock = document.getElementById("clock");
