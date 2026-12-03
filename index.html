@@ -5,139 +5,178 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>~ pawser's homepage ~</title>
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap");
-
-  :root { --win: #c0c0c0; --blue: #000080; --pink: #ff4fd8; --lime: #39ff14; }
+  :root { --text: #e6f6ff; --aqua: #6fe0ff; --glow: rgba(80, 210, 255, .55); --glass: rgba(255, 255, 255, .08); --edge: rgba(255, 255, 255, .25); }
   * { box-sizing: border-box; }
   body {
-    margin: 0; color: #fff; font: 22px/1.3 "VT323", monospace;
-    background: #12002b; padding-bottom: 44px;
+    margin: 0; padding-bottom: 56px; color: var(--text);
+    font: 15px/1.55 "Segoe UI", Frutiger, "Frutiger Linotype", "Myriad Pro", system-ui, sans-serif;
+    background: #030a1c;
   }
-  /* synthwave sunset: sky + sun behind, neon grid floor in front of the sun's lower half */
+  /* dusk sky with aurora glows, then glossy hills in front */
   body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
   body::before {
     inset: 0;
     background:
-      radial-gradient(circle at 50% 100%, #ffe46b 0, #ff9a3c 7vmax, #ff4fa3 14vmax, transparent 14.1vmax) 0 0 / 100% 70% no-repeat,
-      linear-gradient(#0b0024 0%, #3a0a5e 40%, #b0247a 70%, #12002b 70%);
+      radial-gradient(ellipse 60% 40% at 18% 12%, rgba(61, 255, 176, .2), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 85% 8%, rgba(64, 180, 255, .25), transparent 70%),
+      radial-gradient(ellipse 90% 30% at 50% 80%, rgba(255, 140, 90, .3), transparent 70%),
+      linear-gradient(#030a1c 0%, #082041 40%, #0d3a5c 72%, #1c4d5e 100%);
   }
   body::after {
-    /* tuned so the tilted grid's far edge lands on the 70% horizon */
-    left: -50%; right: -50%; bottom: 0; height: 125vh;
+    left: 0; right: 0; bottom: 0; height: 30vh;
     background:
-      linear-gradient(#12002b, transparent 30%),
-      linear-gradient(transparent calc(100% - 2px), #ff4fd8 0) 0 0 / 100% 48px,
-      linear-gradient(90deg, transparent calc(100% - 2px), #ff4fd8 0) 0 0 / 64px 100%,
-      #12002b;
-    transform: perspective(100vh) rotateX(60deg);
-    transform-origin: 50% 100%;
-    animation: drive 2s linear infinite;
+      radial-gradient(ellipse 70% 100% at 22% 100%, transparent 58%, rgba(120, 255, 190, .45) 59.5%, transparent 61%),
+      radial-gradient(ellipse 80% 90% at 88% 100%, transparent 58%, rgba(120, 255, 190, .35) 59.5%, transparent 61%),
+      radial-gradient(ellipse 70% 100% at 22% 100%, #0b3a2a 60%, transparent 61%),
+      radial-gradient(ellipse 80% 90% at 88% 100%, #0e4a33 60%, transparent 61%);
   }
-  @keyframes drive { to { background-position: 0 0, 0 48px, 0 0; } }
-  a { color: var(--lime); }
-  a:visited { color: var(--pink); }
+  .bubbles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bubbles span {
+    position: absolute; bottom: -90px; left: var(--x); width: var(--s); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.9) 0 5%, rgba(255,255,255,.18) 12%,
+                rgba(120,220,255,.06) 50%, rgba(120,220,255,.4) 69%, transparent 71%);
+    animation: rise var(--d) linear var(--dl) infinite;
+  }
+  @keyframes rise { to { transform: translate(var(--sway, 30px), -125vh); } }
 
-  header { text-align: center; padding: 24px 12px 8px; }
+  a, a:visited { color: #bdf4ff; }
+
+  header { text-align: center; padding: 34px 12px 18px; }
   h1 {
-    font: clamp(16px, 4vw, 30px)/1.4 "Press Start 2P", monospace; margin: 0;
-    filter: drop-shadow(0 0 6px #ff4fd8) drop-shadow(0 0 18px #7a2cff);
-    animation: flicker 6s infinite;
-    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, violet);
+    margin: 0; font: 600 clamp(30px, 6vw, 54px)/1.1 "Segoe UI", Frutiger, system-ui, sans-serif; letter-spacing: -.5px;
+    background: linear-gradient(180deg, #fff 0%, #e4fbff 45%, #6fe0ff 56%, #2aa7e0 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px var(--glow));
   }
-  @keyframes flicker { 0%, 92%, 96%, 100% { opacity: 1; } 94% { opacity: .55; } }
-  .aka { margin: 6px 0 0; color: #ffd6f6; letter-spacing: 2px; text-shadow: 0 0 8px var(--pink); }
-  .blink { animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
+  .aka { margin: 8px 0 0; color: #bfeeff; letter-spacing: 3px; font-size: 14px; text-shadow: 0 0 10px var(--glow); }
 
-  .marquee { overflow: hidden; white-space: nowrap; border-block: 2px dashed var(--pink); margin: 12px 0; }
-  .marquee span { display: inline-block; padding-left: 100%; animation: scroll 18s linear infinite; }
-  @keyframes scroll { to { transform: translateX(-100%); } }
+  main { max-width: 980px; margin: 0 auto; padding: 0 14px 24px;
+         display: grid; grid-template-columns: 230px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 720px) { main { grid-template-columns: 1fr; } }
 
-  main { max-width: 900px; margin: 0 auto; padding: 0 12px 24px;
-         display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
-  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
-
-  /* Win95-style window */
-  .win { background: var(--win); color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; margin-bottom: 16px;
-         box-shadow: 6px 6px 0 rgba(0,0,0,.45), 0 0 26px rgba(255,79,216,.22);
-         transition: transform .15s, box-shadow .15s; animation: boot .45s ease-out backwards; /* backwards, not both: a held end state would block the hover lift */ }
-  .win:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,.45), 0 0 34px rgba(255,79,216,.4); }
+  /* Aero glass window */
+  .win {
+    position: relative; overflow: hidden; margin-bottom: 18px; border-radius: 10px;
+    background: var(--glass); border: 1px solid var(--edge);
+    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
+    transition: box-shadow .2s; animation: boot .5s ease-out backwards;
+  }
+  .win::before { content: ""; position: absolute; inset: 0 0 60% 0; pointer-events: none;
+                 background: linear-gradient(rgba(255,255,255,.13), transparent); }
+  .win:hover { box-shadow: 0 10px 34px rgba(0,0,0,.5), 0 0 22px var(--glow), inset 0 1px 0 rgba(255,255,255,.3); }
   @keyframes boot { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-  .win h2 { margin: 0; padding: 2px 6px; font: bold 18px "VT323", monospace; color: #fff;
-            background: linear-gradient(90deg, var(--blue), #1084d0); display: flex; justify-content: space-between; }
-  .win h2::after { content: "_ □ ×"; letter-spacing: 4px; }
-  .win .body { padding: 10px; }
-  .win a { color: var(--blue); }
+  .win h2 {
+    margin: 0; padding: 7px 10px 7px 14px; display: flex; justify-content: space-between; align-items: center;
+    font: 600 14px "Segoe UI", system-ui, sans-serif; color: #eafcff; text-shadow: 0 0 8px var(--glow);
+    background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.03)); border-bottom: 1px solid rgba(255,255,255,.14);
+  }
+  .win h2::after {
+    content: "✕"; width: 40px; height: 18px; display: grid; place-items: center; border-radius: 4px;
+    font-size: 11px; color: #fff; border: 1px solid rgba(0,0,0,.45);
+    background: linear-gradient(#f5a593, #d8452f 50%, #b72b18); box-shadow: inset 0 1px rgba(255,255,255,.55);
+  }
+  .win .body { padding: 12px 16px; }
   .win ul { margin: 0; padding-left: 20px; }
+  .win b { color: #9ff0ff; }
 
-  .counter { font: 16px "Press Start 2P", monospace; background: #000; color: var(--lime);
-             padding: 6px; display: inline-block; letter-spacing: 4px; border: 2px inset #888;
-             text-shadow: 0 0 6px var(--lime); }
-  .stats .counter { font-size: 22px; padding: 10px 12px; min-width: 120px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; text-align: center; }
-  .stats p { margin: 0 0 4px; }
-  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
-  .badge { min-width: 88px; padding: 0 8px; height: 31px; font-size: 14px; display: grid; place-items: center; text-align: center;
-           border: 2px outset #ddd; color: #000; text-decoration: none; line-height: 1; }
-  .construction { text-align: center; font: 12px/1.6 "Press Start 2P", monospace; color: #000;
-                  background: repeating-linear-gradient(45deg, #ffd400 0 14px, #000 14px 28px); padding: 4px; }
-  .construction span { background: #ffd400; padding: 2px 6px; }
-  footer { text-align: center; font-size: 18px; padding-bottom: 24px; color: #aaa; }
+  .navlist { list-style: none; padding: 0 !important; }
+  .navlist a { display: block; padding: 5px 10px; border-radius: 6px; text-decoration: none; }
+  .navlist a:hover, .navlist a:focus-visible { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
 
-  #court { display: block; width: 100%; height: auto; border: 2px inset #888; cursor: none; touch-action: none; }
-  .win button { font: 18px "VT323", monospace; background: var(--win); border: 2px outset #fff; padding: 2px 12px; cursor: pointer; }
-  .win button:active { border-style: inset; }
+  .counter {
+    display: inline-block; padding: 6px 12px; border-radius: 8px; font: 600 20px "Segoe UI", system-ui, sans-serif;
+    color: #aef6ff; text-shadow: 0 0 10px #29d3ff; letter-spacing: 1px;
+    background: rgba(0, 20, 40, .55); border: 1px solid rgba(120, 220, 255, .35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -10px 20px rgba(0,180,255,.12);
+  }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; text-align: center; }
+  .stats p { margin: 0 0 6px; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: #9fd6ea; }
+  .stats .counter { font-size: 28px; min-width: 120px; padding: 10px 14px; }
 
-  .taskbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 4px; align-items: center;
-             padding: 3px 4px; background: var(--win); border-top: 2px solid #fff; font-size: 18px; overflow-x: auto; }
-  .taskbar a, .taskbar a:visited { color: #000; text-decoration: none; padding: 1px 10px; white-space: nowrap;
-                                   background: var(--win); border: 2px outset #fff; }
-  .taskbar a:active { border-style: inset; }
-  .taskbar .start { font-weight: bold; }
-  .tray { margin-left: auto; padding: 1px 10px; border: 2px inset #fff; color: #000; white-space: nowrap; }
-  .crt { position: fixed; inset: 0; z-index: 50; pointer-events: none;
-         background: repeating-linear-gradient(rgba(0,0,0,.13) 0 1px, transparent 1px 3px),
-                     radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.45)); }
-  ::selection { background: var(--pink); color: #000; }
-  html { scrollbar-color: #808080 var(--win); }
-  ::-webkit-scrollbar { width: 16px; }
-  ::-webkit-scrollbar-track { background: #dfdfdf; }
-  ::-webkit-scrollbar-thumb { background: var(--win); border: 2px outset #fff; }
+  .win button {
+    font: 600 14px "Segoe UI", system-ui, sans-serif; color: #fff; cursor: pointer; padding: 4px 16px; border-radius: 999px;
+    text-shadow: 0 1px 1px rgba(0,0,0,.4); border: 1px solid #05406e;
+    background: linear-gradient(#8fe8ff, #1aa3e8 50%, #0a6fb8); box-shadow: inset 0 1px rgba(255,255,255,.7), 0 2px 6px rgba(0,0,0,.4);
+  }
+  .win button:hover { filter: brightness(1.12); }
+  .win button:active { filter: brightness(.9); }
+
+  .avatar { float: right; width: 110px; height: 110px; margin: 0 0 8px 14px; border-radius: 50%;
+            object-fit: cover; object-position: 50% 25%; border: 3px solid rgba(255,255,255,.6); box-shadow: 0 0 18px var(--glow); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 10px; }
+  .gallery a { display: block; overflow: hidden; border-radius: 10px; border: 1px solid rgba(255,255,255,.3);
+               box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+  .gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; transition: transform .3s; }
+  .gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.06); }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge, .badge:visited {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; text-decoration: none;
+    color: var(--text); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3);
+    box-shadow: inset 0 1px rgba(255,255,255,.25), 0 0 14px -4px var(--c);
+  }
+  .badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .badge:hover { background: rgba(255,255,255,.18); }
+
+  #court { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); cursor: none; touch-action: none; }
+
+  /* Windows 7-style glass taskbar */
+  .taskbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 46px; display: flex; gap: 6px; align-items: center;
+    padding: 0 8px; overflow-x: auto; border-top: 1px solid rgba(255,255,255,.28);
+    background: linear-gradient(rgba(30, 60, 90, .55), rgba(5, 15, 30, .8));
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .taskbar a, .taskbar a:visited { flex: none; color: #eafcff; text-decoration: none; white-space: nowrap; font-size: 13px;
+                                   padding: 6px 14px; border-radius: 5px; border: 1px solid rgba(255,255,255,.18);
+                                   background: linear-gradient(rgba(255,255,255,.14), rgba(255,255,255,.04)); }
+  .taskbar a:hover { box-shadow: 0 0 12px var(--glow); background: rgba(255,255,255,.16); }
+  .taskbar .start { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; font-size: 18px;
+                    border: 1px solid rgba(0,0,0,.5); background: radial-gradient(circle at 50% 30%, #d9ffff 0, #3cc4ff 32%, #0a5aa8 70%, #06305f);
+                    box-shadow: inset 0 1px rgba(255,255,255,.7), 0 0 12px rgba(60,196,255,.7); }
+  .tray { margin-left: auto; flex: none; padding: 0 10px; font-size: 13px; color: #eafcff; white-space: nowrap; }
+
+  footer { text-align: center; font-size: 13px; color: rgba(230,246,255,.6); padding-bottom: 20px; }
+  ::selection { background: #3cc4ff; color: #021; }
 
   @media (prefers-reduced-motion: reduce) {
-    .blink, .marquee span, h1, .win, body::after { animation: none; }
-    .marquee span { padding-left: 0; }
+    .bubbles span, .win { animation: none; }
   }
 </style>
 </head>
 <body>
-<div class="crt" aria-hidden="true"></div>
-<header id="top">
-  <h1>Welcome to Pawser's Homepage!</h1>
-  <p class="aka">pawser · darknesso · yuuri · meimei</p>
-  <p><span class="blink">★</span> best viewed in 800×600 with Netscape Navigator <span class="blink">★</span></p>
-</header>
+<div class="bubbles" aria-hidden="true">
+  <span style="--x:6%;--s:46px;--d:19s;--dl:-3s"></span>
+  <span style="--x:18%;--s:22px;--d:14s;--dl:-9s;--sway:-20px"></span>
+  <span style="--x:33%;--s:64px;--d:26s;--dl:-15s"></span>
+  <span style="--x:52%;--s:30px;--d:17s;--dl:-6s;--sway:-35px"></span>
+  <span style="--x:67%;--s:52px;--d:23s;--dl:-19s"></span>
+  <span style="--x:81%;--s:26px;--d:15s;--dl:-11s;--sway:-25px"></span>
+  <span style="--x:92%;--s:40px;--d:21s;--dl:-1s"></span>
+</div>
 
-<div class="marquee" aria-hidden="true"><span>
-  ~*~ thanks for stopping by ~*~ sign my guestbook ~*~ new stuff added all the time ~*~ don't forget to bookmark! ~*~
-</span></div>
+<header id="top">
+  <h1>Pawser's Homepage</h1>
+  <p class="aka">pawser · darknesso · yuuri · meimei</p>
+</header>
 
 <main>
   <aside>
     <section class="win">
-      <h2>nav.exe</h2>
-      <div class="body"><ul>
+      <h2>Navigation</h2>
+      <div class="body"><ul class="navlist">
         <li><a href="#stats">stats</a></li>
-        <li><a href="#rally">mini tennis</a></li>
         <li><a href="#about">about me</a></li>
+        <li><a href="#meimei">meimei gallery</a></li>
+        <li><a href="#rally">mini tennis</a></li>
         <li><a href="#interests">interests</a></li>
         <li><a href="#links">cool links</a></li>
         <li><a href="#guestbook">guestbook</a></li>
       </ul></div>
     </section>
     <section class="win">
-      <h2>visits.exe</h2>
+      <h2>Visits</h2>
       <div class="body">
         <!-- shortcut: counts visits from this browser only (localStorage); swap in a real hit counter service if you want site-wide numbers -->
         <p style="margin:0 0 6px">you've been here</p>
@@ -146,18 +185,17 @@
       </div>
     </section>
     <section class="win">
-      <h2>coin_fact.txt</h2>
+      <h2>Coin fact</h2>
       <div class="body">
-        <p id="coinfact" style="margin:0 0 8px">🪙 loading a coin fact…</p>
+        <p id="coinfact" style="margin:0 0 10px">🪙 loading a coin fact…</p>
         <button id="nextfact" type="button">another one</button>
       </div>
     </section>
-    <div class="construction"><span>UNDER CONSTRUCTION</span></div>
   </aside>
 
   <div>
     <section class="win" id="stats">
-      <h2>stats.exe</h2>
+      <h2>Stats</h2>
       <div class="body stats">
         <!-- counter numbers are plain text: change them with edit.html -->
         <div><p>return</p><span class="counter">346x</span></div>
@@ -166,19 +204,10 @@
       </div>
     </section>
 
-    <section class="win" id="rally">
-      <h2>rally.exe</h2>
-      <div class="body">
-        <p style="margin:0 0 6px">mini tennis vs the CPU 🎾 move with your mouse, finger or ↑/↓. click or press space to serve!</p>
-        <canvas id="court" width="480" height="270" tabindex="0"
-                aria-label="Mini tennis game. Move your paddle with the mouse or arrow keys. Click or press space to serve."></canvas>
-        <p style="margin:6px 0 0" id="score" role="status"></p>
-      </div>
-    </section>
-
     <section class="win" id="about">
-      <h2>about_me.txt</h2>
+      <h2>About me</h2>
       <div class="body">
+        <img class="avatar" src="images/meimei-paw.png" alt="Meimei the snow leopard raising a paw">
         <p>Heya, I'm <b>Pawser</b>! 🌐</p>
         <p>You might also know me as <b>Darknesso</b>, <b>Yuuri</b> or <b>Meimei</b>, depending on where we met.</p>
         <p>Welcome to my little corner of the internet. Make yourself at home!</p>
@@ -186,8 +215,31 @@
       </div>
     </section>
 
+    <section class="win" id="meimei">
+      <h2>Meimei gallery 🐾</h2>
+      <div class="body">
+        <div class="gallery">
+          <a href="images/meimei-paw.png" target="_blank" rel="noopener"><img src="images/meimei-paw.png" loading="lazy" alt="Meimei the snow leopard raising a paw"></a>
+          <a href="images/meimei-mustache.png" target="_blank" rel="noopener"><img src="images/meimei-mustache.png" loading="lazy" alt="Meimei wearing glasses and a mustache"></a>
+          <a href="images/meimei-shades.png" target="_blank" rel="noopener"><img src="images/meimei-shades.png" loading="lazy" alt="Meimei in pixel sunglasses"></a>
+          <a href="images/meimei-alien.png" target="_blank" rel="noopener"><img src="images/meimei-alien.png" loading="lazy" alt="Meimei as a glowing green alien in space"></a>
+          <a href="images/meimei-vaporwave.webp" target="_blank" rel="noopener"><img src="images/meimei-vaporwave.webp" loading="lazy" alt="Meimei in a vaporwave computer desktop scene"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="win" id="rally">
+      <h2>Mini tennis</h2>
+      <div class="body">
+        <p style="margin:0 0 8px">play the CPU 🎾 move with your mouse, finger or ↑/↓. click or press space to serve!</p>
+        <canvas id="court" width="480" height="270" tabindex="0"
+                aria-label="Mini tennis game. Move your paddle with the mouse or arrow keys. Click or press space to serve."></canvas>
+        <p style="margin:8px 0 0" id="score" role="status"></p>
+      </div>
+    </section>
+
     <section class="win" id="interests">
-      <h2>interests.doc</h2>
+      <h2>Interests</h2>
       <div class="body"><ul>
         <li>🎾 tennis</li>
         <li>🏸 badminton</li>
@@ -198,38 +250,38 @@
     </section>
 
     <section class="win" id="links">
-      <h2>cool_links.url</h2>
+      <h2>Cool links</h2>
       <div class="body">
-        <p>sites i like:</p>
         <div class="badges">
-          <a class="badge" style="background:#fc9" href="https://stealabrainrot.fandom.com/">steal a brainrot wiki</a>
-          <a class="badge" style="background:#aab4ff" href="https://discord.com">discord</a>
-          <a class="badge" style="background:#ddd" href="https://github.com/Pawserwaffe">github</a>
-          <a class="badge" style="background:#ffb08a" href="https://www.reddit.com">reddit</a>
-          <a class="badge" style="background:#cf9" href="https://archive.org">archive.org</a>
+          <a class="badge" style="--c:#ffb347" href="https://stealabrainrot.fandom.com/">steal a brainrot wiki</a>
+          <a class="badge" style="--c:#8c9eff" href="https://discord.com">discord</a>
+          <a class="badge" style="--c:#e0e0e0" href="https://github.com/Pawserwaffe">github</a>
+          <a class="badge" style="--c:#ff7043" href="https://www.reddit.com">reddit</a>
+          <a class="badge" style="--c:#9cff8a" href="https://archive.org">archive.org</a>
         </div>
       </div>
     </section>
 
     <section class="win" id="guestbook">
-      <h2>guestbook.exe</h2>
+      <h2>Guestbook</h2>
       <div class="body">
-        <p>No guestbook yet. Leave a note by emailing me or opening an issue on my GitHub!</p>
+        <p style="margin:0">No guestbook yet. Leave a note by emailing me or opening an issue on my GitHub!</p>
       </div>
     </section>
   </div>
 </main>
 
 <nav class="taskbar" aria-label="taskbar">
-  <a class="start" href="#top">✦ start</a>
-  <a href="#stats">stats.exe</a>
-  <a href="#rally">rally.exe</a>
-  <a href="#about">about_me.txt</a>
-  <a href="#links">cool_links.url</a>
+  <a class="start" href="#top" aria-label="back to top">🐾</a>
+  <a href="#stats">Stats</a>
+  <a href="#about">About me</a>
+  <a href="#meimei">Meimei</a>
+  <a href="#rally">Mini tennis</a>
+  <a href="#links">Links</a>
   <span class="tray" id="clock">--:--:--</span>
 </nav>
 
-<footer>made with ♥ and notepad &nbsp;·&nbsp; © <span id="year"></span></footer>
+<footer>made with ♥ &nbsp;·&nbsp; © <span id="year"></span></footer>
 
 <script>
   const n = (Number(localStorage.getItem("visits")) || 0) + 1;
@@ -283,7 +335,7 @@
     g.setLineDash([6, 6]); g.beginPath(); g.moveTo(W / 2, 4); g.lineTo(W / 2, H - 4); g.stroke(); g.setLineDash([]);
     g.fillStyle = "#fff"; g.fillRect(12, py - PH / 2, PW, PH); g.fillRect(W - 20, cy - PH / 2, PW, PH);
     if (ball) { g.fillStyle = "#e6ff3a"; g.beginPath(); g.arc(ball.x, ball.y, R, 0, 7); g.fill(); }
-    else { g.font = "22px VT323, monospace"; g.textAlign = "center"; g.fillText("click or press space to serve", W / 2, H / 2 - 30); }
+    else { g.font = "600 20px Segoe UI, system-ui, sans-serif"; g.textAlign = "center"; g.fillText("click or press space to serve", W / 2, H / 2 - 30); }
   }
   function point(youWon) {
     youWon ? you++ : cpu++;
