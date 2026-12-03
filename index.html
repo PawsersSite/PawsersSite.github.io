@@ -105,9 +105,10 @@
   .avatar { float: right; width: 110px; height: 110px; margin: 0 0 8px 14px; border-radius: 50%;
             object-fit: cover; object-position: 50% 25%; border: 3px solid rgba(255,255,255,.6); box-shadow: 0 0 18px var(--glow); }
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 10px; }
-  .gallery a { display: block; overflow: hidden; border-radius: 10px; border: 1px solid rgba(255,255,255,.3);
+  .gallery a { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; border: 1px solid rgba(255,255,255,.3);
                box-shadow: 0 6px 16px rgba(0,0,0,.4); }
-  .gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; transition: transform .3s; }
+  /* each photo is zoomed and shifted (--w/--l/--t) so Meimei's eyes and paw sit in the same place in every frame */
+  .gallery img { position: absolute; display: block; max-width: none; height: auto; width: var(--w); left: var(--l); top: var(--t); transition: transform .3s; }
   .gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.06); }
 
   .badges { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -228,11 +229,11 @@
       <h2>Meimei gallery 🐾</h2>
       <div class="body">
         <div class="gallery">
-          <a href="images/meimei-paw.png" target="_blank" rel="noopener"><img src="images/meimei-paw.png" loading="lazy" alt="Meimei the snow leopard raising a paw"></a>
-          <a href="images/meimei-mustache.png" target="_blank" rel="noopener"><img src="images/meimei-mustache.png" loading="lazy" alt="Meimei wearing glasses and a mustache"></a>
-          <a href="images/meimei-shades.png" target="_blank" rel="noopener"><img src="images/meimei-shades.png" loading="lazy" alt="Meimei in pixel sunglasses"></a>
-          <a href="images/meimei-alien.png" target="_blank" rel="noopener"><img src="images/meimei-alien.png" loading="lazy" alt="Meimei as a glowing green alien in space"></a>
-          <a href="images/meimei-vaporwave.webp" target="_blank" rel="noopener"><img src="images/meimei-vaporwave.webp" loading="lazy" alt="Meimei in a vaporwave computer desktop scene"></a>
+          <a href="images/meimei-paw.png" target="_blank" rel="noopener"><img style="--w:117.6%;--l:-7.9%;--t:-11.2%" src="images/meimei-paw.png" loading="lazy" alt="Meimei the snow leopard raising a paw"></a>
+          <a href="images/meimei-mustache.png" target="_blank" rel="noopener"><img style="--w:106.1%;--l:-1.9%;--t:0.0%" src="images/meimei-mustache.png" loading="lazy" alt="Meimei wearing glasses and a mustache"></a>
+          <a href="images/meimei-shades.png" target="_blank" rel="noopener"><img style="--w:109.1%;--l:-3.7%;--t:-14.5%" src="images/meimei-shades.png" loading="lazy" alt="Meimei in pixel sunglasses"></a>
+          <a href="images/meimei-alien.png" target="_blank" rel="noopener"><img style="--w:201.8%;--l:-59.6%;--t:-149.3%" src="images/meimei-alien.png" loading="lazy" alt="Meimei as a glowing green alien in space"></a>
+          <a href="images/meimei-vaporwave.webp" target="_blank" rel="noopener"><img style="--w:194.6%;--l:-6.8%;--t:-181.7%" src="images/meimei-vaporwave.webp" loading="lazy" alt="Meimei in a vaporwave computer desktop scene"></a>
         </div>
       </div>
     </section>
