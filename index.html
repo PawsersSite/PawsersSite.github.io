@@ -11,9 +11,26 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; color: #fff; font: 22px/1.3 "VT323", monospace;
-    background: #000 radial-gradient(#fff 1px, transparent 1px) 0 0 / 40px 40px,
-                #000 radial-gradient(#8af 1px, transparent 1px) 20px 20px / 60px 60px;
-    background-color: #05001a;
+    background: #12002b;
+  }
+  /* synthwave sunset: sky + sun behind, neon grid floor in front of the sun's lower half */
+  body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+  body::before {
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 100%, #ffe46b 0, #ff9a3c 7vmax, #ff4fa3 14vmax, transparent 14.1vmax) 0 0 / 100% 70% no-repeat,
+      linear-gradient(#0b0024 0%, #3a0a5e 40%, #b0247a 70%, #12002b 70%);
+  }
+  body::after {
+    /* tuned so the tilted grid's far edge lands on the 70% horizon */
+    left: -50%; right: -50%; bottom: 0; height: 125vh;
+    background:
+      linear-gradient(#12002b, transparent 30%),
+      linear-gradient(transparent calc(100% - 2px), #ff4fd8 0) 0 0 / 100% 48px,
+      linear-gradient(90deg, transparent calc(100% - 2px), #ff4fd8 0) 0 0 / 64px 100%,
+      #12002b;
+    transform: perspective(100vh) rotateX(60deg);
+    transform-origin: 50% 100%;
   }
   a { color: var(--lime); }
   a:visited { color: var(--pink); }
@@ -134,10 +151,11 @@
       <div class="body">
         <p>sites i like:</p>
         <div class="badges">
-          <a class="badge" style="background:#9cf" href="https://neocities.org">neocities</a>
-          <a class="badge" style="background:#fc9" href="https://github.com">github</a>
+          <a class="badge" style="background:#fc9" href="https://stealabrainrot.fandom.com/">steal a brainrot wiki</a>
+          <a class="badge" style="background:#aab4ff" href="https://discord.com">discord</a>
+          <a class="badge" style="background:#ddd" href="https://github.com/Pawserwaffe">github</a>
+          <a class="badge" style="background:#ffb08a" href="https://www.reddit.com">reddit</a>
           <a class="badge" style="background:#cf9" href="https://archive.org">archive.org</a>
-          <a class="badge" style="background:#f9c" href="#">your link</a>
         </div>
       </div>
     </section>
