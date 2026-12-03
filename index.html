@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~ My Homepage ~</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap");
+
+  :root { --win: #c0c0c0; --blue: #000080; --pink: #ff4fd8; --lime: #39ff14; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #fff; font: 22px/1.3 "VT323", monospace;
+    background: #000 radial-gradient(#fff 1px, transparent 1px) 0 0 / 40px 40px,
+                #000 radial-gradient(#8af 1px, transparent 1px) 20px 20px / 60px 60px;
+    background-color: #05001a;
+  }
+  a { color: var(--lime); }
+  a:visited { color: var(--pink); }
+
+  header { text-align: center; padding: 24px 12px 8px; }
+  h1 {
+    font: 28px/1.4 "Press Start 2P", monospace; margin: 0;
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, violet);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .marquee { overflow: hidden; white-space: nowrap; border-block: 2px dashed var(--pink); margin: 12px 0; }
+  .marquee span { display: inline-block; padding-left: 100%; animation: scroll 18s linear infinite; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  main { max-width: 900px; margin: 0 auto; padding: 0 12px 24px;
+         display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+
+  /* Win95-style window */
+  .win { background: var(--win); color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; margin-bottom: 16px; }
+  .win h2 { margin: 0; padding: 2px 6px; font: bold 18px "VT323", monospace; color: #fff;
+            background: linear-gradient(90deg, var(--blue), #1084d0); display: flex; justify-content: space-between; }
+  .win h2::after { content: "_ □ ×"; letter-spacing: 4px; }
+  .win .body { padding: 10px; }
+  .win a { color: var(--blue); }
+  .win ul { margin: 0; padding-left: 20px; }
+
+  .counter { font: 16px "Press Start 2P", monospace; background: #000; color: var(--lime);
+             padding: 6px; display: inline-block; letter-spacing: 4px; border: 2px inset #888; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { width: 88px; height: 31px; font-size: 14px; display: grid; place-items: center; text-align: center;
+           border: 2px outset #ddd; color: #000; text-decoration: none; line-height: 1; }
+  .construction { text-align: center; font: 12px/1.6 "Press Start 2P", monospace; color: #000;
+                  background: repeating-linear-gradient(45deg, #ffd400 0 14px, #000 14px 28px); padding: 4px; }
+  .construction span { background: #ffd400; padding: 2px 6px; }
+  footer { text-align: center; font-size: 18px; padding-bottom: 24px; color: #aaa; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blink, .marquee span { animation: none; }
+    .marquee span { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Welcome to My Homepage!</h1>
+  <p><span class="blink">★</span> best viewed in 800×600 with Netscape Navigator <span class="blink">★</span></p>
+</header>
+
+<div class="marquee" aria-hidden="true"><span>
+  ~*~ thanks for stopping by ~*~ sign my guestbook ~*~ new stuff added all the time ~*~ don't forget to bookmark! ~*~
+</span></div>
+
+<main>
+  <aside>
+    <section class="win">
+      <h2>nav.exe</h2>
+      <div class="body"><ul>
+        <li><a href="#about">about me</a></li>
+        <li><a href="#interests">interests</a></li>
+        <li><a href="#links">cool links</a></li>
+        <li><a href="#guestbook">guestbook</a></li>
+      </ul></div>
+    </section>
+    <section class="win">
+      <h2>visits.exe</h2>
+      <div class="body">
+        <!-- shortcut: counts visits from this browser only (localStorage); swap in a real hit counter service if you want site-wide numbers -->
+        <p style="margin:0 0 6px">you've been here</p>
+        <span class="counter" id="count">000000</span>
+        <p style="margin:6px 0 0">times!</p>
+      </div>
+    </section>
+    <div class="construction"><span>UNDER CONSTRUCTION</span></div>
+  </aside>
+
+  <div>
+    <section class="win" id="about">
+      <h2>about_me.txt</h2>
+      <div class="body">
+        <p>Hi!! I'm <b>[your name]</b> and this is my little corner of the internet. 🌐</p>
+        <p>Write a few lines about yourself here: where you're from, what you're into, what you're working on.</p>
+        <p>Current mood: <i>[mood]</i> &nbsp;|&nbsp; Now playing: <i>[song]</i></p>
+      </div>
+    </section>
+
+    <section class="win" id="interests">
+      <h2>interests.doc</h2>
+      <div class="body"><ul>
+        <li>[interest #1]</li>
+        <li>[interest #2]</li>
+        <li>[interest #3]</li>
+      </ul></div>
+    </section>
+
+    <section class="win" id="links">
+      <h2>cool_links.url</h2>
+      <div class="body">
+        <p>sites i like:</p>
+        <div class="badges">
+          <a class="badge" style="background:#9cf" href="https://neocities.org">neocities</a>
+          <a class="badge" style="background:#fc9" href="https://github.com">github</a>
+          <a class="badge" style="background:#cf9" href="https://archive.org">archive.org</a>
+          <a class="badge" style="background:#f9c" href="#">your link</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="win" id="guestbook">
+      <h2>guestbook.exe</h2>
+      <div class="body">
+        <p>No guestbook yet. Leave a note by emailing me or opening an issue on my GitHub!</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>made with ♥ and notepad &nbsp;·&nbsp; © <span id="year"></span></footer>
+
+<script>
+  const n = (Number(localStorage.getItem("visits")) || 0) + 1;
+  localStorage.setItem("visits", n);
+  document.getElementById("count").textContent = String(n).padStart(6, "0");
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
