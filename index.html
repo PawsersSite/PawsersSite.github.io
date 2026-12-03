@@ -12,7 +12,7 @@
     font: 15px/1.55 "Segoe UI", Frutiger, "Frutiger Linotype", "Myriad Pro", system-ui, sans-serif;
     background: #030a1c;
   }
-  /* dusk sky with aurora glows, then glossy hills in front */
+  /* dusk sky with aurora glows, then a glowing Meimei wallpaper */
   body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
   body::before {
     inset: 0;
@@ -23,12 +23,12 @@
       linear-gradient(#030a1c 0%, #082041 40%, #0d3a5c 72%, #1c4d5e 100%);
   }
   body::after {
-    left: 0; right: 0; bottom: 0; height: 30vh;
-    background:
-      radial-gradient(ellipse 70% 100% at 22% 100%, transparent 58%, rgba(120, 255, 190, .45) 59.5%, transparent 61%),
-      radial-gradient(ellipse 80% 90% at 88% 100%, transparent 58%, rgba(120, 255, 190, .35) 59.5%, transparent 61%),
-      radial-gradient(ellipse 70% 100% at 22% 100%, #0b3a2a 60%, transparent 61%),
-      radial-gradient(ellipse 80% 90% at 88% 100%, #0e4a33 60%, transparent 61%);
+    /* sized to the photo so the fade-out mask reaches all four of its edges */
+    left: 50%; bottom: 0; height: 94vh; aspect-ratio: 387 / 516; transform: translateX(-50%);
+    background: url(images/meimei-paw.png) center / cover no-repeat;
+    mix-blend-mode: screen; opacity: .55; /* screen blend melts Meimei's dark edges into the dusk sky */
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent);
   }
   .bubbles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .bubbles span {
@@ -119,6 +119,7 @@
   .badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
   .badge:hover { background: rgba(255,255,255,.18); }
 
+  .player { display: block; width: 100%; height: 152px; border: 0; border-radius: 12px; box-shadow: 0 0 16px var(--glow); }
   #court { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); cursor: none; touch-action: none; }
 
   /* Windows 7-style glass taskbar */
@@ -169,11 +170,19 @@
         <li><a href="#stats">stats</a></li>
         <li><a href="#about">about me</a></li>
         <li><a href="#meimei">meimei gallery</a></li>
-        <li><a href="#rally">mini tennis</a></li>
         <li><a href="#interests">interests</a></li>
         <li><a href="#links">cool links</a></li>
         <li><a href="#guestbook">guestbook</a></li>
+        <li><a href="#rally">mini tennis</a></li>
       </ul></div>
+    </section>
+    <section class="win" id="music">
+      <h2>Music 🎵</h2>
+      <div class="body">
+        <iframe class="player" title="Spotify player: Digital Love by Daft Punk" loading="lazy"
+                src="https://open.spotify.com/embed/track/2VEZx7NWsZ1D0eJ4uv5Fym?utm_source=generator&amp;theme=0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
     </section>
     <section class="win">
       <h2>Visits</h2>
@@ -185,9 +194,9 @@
       </div>
     </section>
     <section class="win">
-      <h2>Coin fact</h2>
+      <h2>Chinese coin fact</h2>
       <div class="body">
-        <p id="coinfact" style="margin:0 0 10px">🪙 loading a coin fact…</p>
+        <p id="coinfact" style="margin:0 0 10px">🪙 loading a Chinese coin fact…</p>
         <button id="nextfact" type="button">another one</button>
       </div>
     </section>
@@ -228,16 +237,6 @@
       </div>
     </section>
 
-    <section class="win" id="rally">
-      <h2>Mini tennis</h2>
-      <div class="body">
-        <p style="margin:0 0 8px">play the CPU 🎾 move with your mouse, finger or ↑/↓. click or press space to serve!</p>
-        <canvas id="court" width="480" height="270" tabindex="0"
-                aria-label="Mini tennis game. Move your paddle with the mouse or arrow keys. Click or press space to serve."></canvas>
-        <p style="margin:8px 0 0" id="score" role="status"></p>
-      </div>
-    </section>
-
     <section class="win" id="interests">
       <h2>Interests</h2>
       <div class="body"><ul>
@@ -268,6 +267,16 @@
         <p style="margin:0">No guestbook yet. Leave a note by emailing me or opening an issue on my GitHub!</p>
       </div>
     </section>
+
+    <section class="win" id="rally">
+      <h2>Mini tennis</h2>
+      <div class="body">
+        <p style="margin:0 0 8px">play the CPU 🎾 move with your mouse, finger or ↑/↓. click or press space to serve!</p>
+        <canvas id="court" width="480" height="270" tabindex="0"
+                aria-label="Mini tennis game. Move your paddle with the mouse or arrow keys. Click or press space to serve."></canvas>
+        <p style="margin:8px 0 0" id="score" role="status"></p>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -276,8 +285,8 @@
   <a href="#stats">Stats</a>
   <a href="#about">About me</a>
   <a href="#meimei">Meimei</a>
-  <a href="#rally">Mini tennis</a>
   <a href="#links">Links</a>
+  <a href="#rally">Mini tennis</a>
   <span class="tray" id="clock">--:--:--</span>
 </nav>
 
@@ -293,17 +302,17 @@
   const tick = () => clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
   tick(); setInterval(tick, 1000);
 
-  // coin_fact.txt: a different fact each day, button cycles
+  // Chinese coin fact: a different fact each day, button cycles
   const facts = [
-    "The US Mint struck its last circulating penny in November 2025, ending more than 230 years of one-cent coins.",
-    "A 1933 Double Eagle gold coin sold for $18.9 million in 2021, a record for a single coin.",
-    "Some of the first coins ever were made in Lydia (modern Turkey) around 600 BC, from electrum, a natural gold-silver mix.",
-    "The ridges on a coin's edge (reeding) were invented to stop people shaving precious metal off it.",
-    "The 1804 silver dollar, the \"King of American Coins\", was actually struck in 1834.",
-    "Canada's $1 coin is the \"loonie\" because of the loon on it, so the $2 coin became the \"toonie\".",
-    "A \"mule\" is a coin struck with two dies that were never meant to go together. Collectors love them.",
-    "Coins are graded on the Sheldon scale from 1 to 70. A 70 is a flawless coin.",
-    "\"Numismatics\" comes from the Greek \"nomisma\", meaning coin or current money."
+    "Before round coins, ancient China used bronze money shaped like tools: spade money and knife money.",
+    "The state of Chu cast tiny cowrie-shaped bronze coins nicknamed \"ant-nose money\" (yǐbíqián).",
+    "Qin Shi Huang made the round coin with a square hole (the Ban Liang) the standard after unifying China in 221 BC.",
+    "The square hole let people string coins on cords, and a full string often held 1,000 coins.",
+    "The round shape and square hole are often said to stand for heaven (round) and earth (square).",
+    "The Wu Zhu coin was made for about 700 years, from 118 BC to AD 621, one of the longest runs of any coin.",
+    "Tang dynasty Kai Yuan Tong Bao coins (from AD 621) set the style of Chinese cash coins for almost 1,300 years.",
+    "Traditional Chinese coins were cast in molds, not struck with dies like most Western coins.",
+    "Today's Chinese coins show flowers: a chrysanthemum on the 1 yuan, a lotus on the 5 jiao and an orchid on the 1 jiao."
   ];
   let fact = Math.floor(Date.now() / 864e5) % facts.length;
   const showFact = () => document.getElementById("coinfact").textContent = "🪙 " + facts[fact];
