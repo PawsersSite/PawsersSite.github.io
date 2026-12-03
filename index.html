@@ -4,9 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>~ pawser's homepage ~</title>
+<meta name="description" content="Pawser's little corner of the internet: Meimei, tennis, coins and more.">
+<meta property="og:title" content="Pawser's Homepage">
+<meta property="og:description" content="Pawser's little corner of the internet: Meimei, tennis, coins and more.">
+<meta property="og:image" content="https://pawserssite.github.io/images/meimei-paw.png">
+<meta name="theme-color" content="#082041">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
 <style>
   :root { --text: #e6f6ff; --aqua: #6fe0ff; --glow: rgba(80, 210, 255, .55); --glass: rgba(255, 255, 255, .08); --edge: rgba(255, 255, 255, .25); }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scrollbar-color: #3cc4ff rgba(0,20,40,.6); }
+  .win { scroll-margin-top: 14px; }
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background: rgba(0,20,40,.6); }
+  ::-webkit-scrollbar-thumb { border-radius: 999px; border: 2px solid rgba(0,20,40,.6); background: linear-gradient(90deg, #8fe8ff, #1aa3e8 50%, #0a6fb8); }
+  a:focus-visible, .win button:focus-visible { outline: 2px solid #bff6ff; outline-offset: 2px; border-radius: 6px; }
+  .visits { text-align: center; }
+  .visits .counter { font-size: 24px; }
   body {
     margin: 0; padding-bottom: 56px; color: var(--text);
     font: 15px/1.55 "Segoe UI", Frutiger, "Frutiger Linotype", "Myriad Pro", system-ui, sans-serif;
@@ -172,6 +186,7 @@
   /* each photo is zoomed and shifted (--w/--l/--t) so Meimei's eyes and paw sit in the same place in every frame */
   .gallery img { position: absolute; display: block; max-width: none; height: auto; width: var(--w); left: var(--l); top: var(--t); transition: transform .3s; }
   .gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.06); }
+  .gallery a:hover, .gallery a:focus-visible { box-shadow: 0 6px 16px rgba(0,0,0,.4), 0 0 16px var(--glow); }
 
   .badges { display: flex; flex-wrap: wrap; gap: 8px; }
   .badge, .badge:visited {
@@ -225,6 +240,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .bubbles span, .win, .snow::before, .snow::after, .peek { animation: none; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
@@ -293,7 +309,7 @@
     </section>
     <section class="win">
       <h2>Visits</h2>
-      <div class="body">
+      <div class="body visits">
         <p style="margin:0 0 6px">this page has been visited</p>
         <span class="counter" id="count">------</span>
         <p style="margin:6px 0 0">times!</p>
@@ -302,7 +318,7 @@
     <section class="win">
       <h2>Chinese coin fact</h2>
       <div class="body">
-        <p id="coinfact" style="margin:0 0 10px">🪙 loading a Chinese coin fact…</p>
+        <p id="coinfact" style="margin:0 0 10px">💰 loading a Chinese coin fact…</p>
         <button id="nextfact" type="button">another one</button>
       </div>
     </section>
@@ -329,7 +345,7 @@
         <p>You might also know me as <b>Darknesso</b>, <b>Yuuri</b> or <b>Meimei</b>, depending on where we met.</p>
         <p><img class="flag" src="https://flagcdn.com/cn.svg" alt="China"> × <img class="flag" src="https://flagcdn.com/us.svg" alt="USA"> = me!</p>
         <p>Welcome to my little corner of the internet. Make yourself at home!</p>
-        <p>Current mood: <i>probably sleeping 💤</i> &nbsp;|&nbsp; Now playing: <i>Daft Punk – Digital Love</i></p>
+        <p>Current mood: <i>probably sleeping 💤</i> &nbsp;|&nbsp; Now playing: <i id="nowPlaying">Daft Punk – Digital Love</i></p>
       </div>
     </section>
 
@@ -361,7 +377,7 @@
         <li>🎾 tennis</li>
         <li>🏸 badminton</li>
         <li>💻 dev work</li>
-        <li>🪙 numismatics (coin collecting)</li>
+        <li>💰 numismatics (coin collecting)</li>
         <li>🎮 gaming</li>
       </ul></div>
     </section>
@@ -409,7 +425,7 @@
 <aside class="peek" id="peek" aria-label="hi">
   <div class="peek-title">hi <button class="peek-x" id="peekClose" type="button" aria-label="Close">✕</button></div>
   <div class="peek-pic snow"><img src="images/yuuri-peak.webp" alt="Yuuri from Girls' Last Tour looking up"></div>
-  <p>Is my userpage peak 🥲</p>
+  <p>Is my userpage peak 😅</p>
 </aside>
 
 <nav class="taskbar" aria-label="taskbar">
@@ -457,7 +473,7 @@
     "Today's Chinese coins show flowers: a chrysanthemum on the 1 yuan, a lotus on the 5 jiao and an orchid on the 1 jiao."
   ];
   let fact = Math.floor(Date.now() / 864e5) % facts.length;
-  const showFact = () => document.getElementById("coinfact").textContent = "🪙 " + facts[fact];
+  const showFact = () => document.getElementById("coinfact").textContent = "💰 " + facts[fact];
   showFact();
   document.getElementById("nextfact").onclick = () => { fact = (fact + 1) % facts.length; showFact(); };
 
@@ -602,6 +618,7 @@
     document.getElementById("mpTitle").textContent = t.title;
     document.getElementById("mpArtist").textContent = t.artist;
     document.getElementById("mpLink").href = `https://open.spotify.com/track/${t.id}`;
+    document.getElementById("nowPlaying").textContent = `${t.artist} – ${t.title}`;
     if (autoplay) au.play().catch(() => {});
   }
   playBtn.onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
