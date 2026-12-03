@@ -92,9 +92,9 @@
     background: rgba(0, 20, 40, .55); border: 1px solid rgba(120, 220, 255, .35);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -10px 20px rgba(0,180,255,.12);
   }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; text-align: center; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 12px; text-align: center; }
   .stats p { margin: 0 0 6px; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: #9fd6ea; }
-  .stats .counter { font-size: 28px; min-width: 120px; padding: 10px 14px; }
+  .stats .counter { display: block; font-size: 24px; padding: 10px 6px; }
 
   .win button {
     font: 600 14px "Segoe UI", system-ui, sans-serif; color: #fff; cursor: pointer; padding: 4px 16px; border-radius: 999px;
@@ -105,67 +105,63 @@
   .win button:active { filter: brightness(.9); }
 
   .flag { height: 1em; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
-  /* retro Win95 window (used for the Discord card) */
-  .win.retro { border-radius: 0; color: #000; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
-               -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 5px 5px 0 rgba(0,0,0,.5), 0 0 22px var(--glow); }
-  .win.retro::before { display: none; }
-  .win.retro h2 { font: bold 14px "Courier New", monospace; text-shadow: none; border: 0;
-                  background: linear-gradient(90deg, #000080, #1084d0); }
-  .win.retro h2 .close { width: 18px; height: 16px; border-radius: 0; color: #000; font-weight: bold; box-shadow: none;
-                         background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
-  .win.retro .body { font: 15px/1.4 "Courier New", monospace; }
-  .win.retro b { color: #000080; }
+  /* Discord card (glass) */
   .discord { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 10px; text-align: center;
-             background: #fff; border: 2px solid; border-color: #404040 #fff #fff #404040; }
+             border-radius: 10px; background: rgba(0, 20, 40, .45); border: 1px solid rgba(255,255,255,.2);
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.15); }
   .dname { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
   .dname b { font-size: 18px; }
-  .discord small { font-size: 14px; color: #333; overflow-wrap: anywhere; }
+  .discord small { font-size: 13px; color: #b9d8ea; overflow-wrap: anywhere; }
   .discord small img { height: 1.1em; vertical-align: -3px; }
-  .pfp { position: relative; width: 96px; height: 96px; flex: none; }
-  .pfp img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+  .pfp { position: relative; width: 96px; height: 96px; flex: none; border-radius: 50%; box-shadow: 0 0 18px var(--glow); }
+  .pfp img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 2px solid rgba(255,255,255,.6); }
   .discord[data-status] .pfp::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 20px; height: 20px;
-                                      border-radius: 50%; border: 3px solid #fff; background: #747f8d; }
+                                      border-radius: 50%; border: 3px solid #0d2440; background: #747f8d; }
   .discord[data-status="online"] .pfp::after { background: #3ba55d; }
   .discord[data-status="idle"] .pfp::after { background: #faa81a; }
   .discord[data-status="dnd"] .pfp::after { background: #ed4245; }
-  .btn95, .btn95:visited { display: block; margin-top: 10px; padding: 6px 12px; text-align: center; font-weight: bold; color: #000; text-decoration: none;
-                           background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
-  .btn95:active { border-color: #404040 #fff #fff #404040; }
-  /* THE Yuuri: snowy scene with WordArt, like the Sab Wiki userpage */
-  .yuuri-scene {
-    position: relative; overflow: hidden; height: 280px; padding: 0 !important; display: grid; place-items: center;
-    background: linear-gradient(rgba(8, 32, 65, .35), rgba(8, 32, 65, .6)),
-                url("https://static.wikia.nocookie.net/stealabr/images/b/b0/SNACKBREAKKK%21%21%21.jpg/revision/latest?cb=20260530171822") center / cover,
-                linear-gradient(#c9d8e6, #eef4fa 60%, #b7c8d8); /* plain snowy sky if the photo can't load */
-  }
-  .yuuri-ring { position: relative; display: block; width: 170px; height: 170px; border-radius: 50%; padding: 5px;
-                background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(120,220,255,.6) 45%, rgba(20,90,160,.8));
-                box-shadow: 0 0 28px var(--glow), 0 8px 24px rgba(0,0,0,.5); }
-  .yuuri-ring img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-  .yuuri-ring::after { content: ""; position: absolute; inset: 5px 5px 50% 5px; border-radius: 80px 80px 40% 40%; pointer-events: none;
-                       background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,0)); }
-  .wordart {
-    position: absolute; top: 34px; right: 6%; z-index: 2; pointer-events: none; transform: rotate(16deg) skewX(-8deg);
-    font: 900 46px/1 Impact, "Arial Black", sans-serif; letter-spacing: 1px;
-    background: linear-gradient(90deg, #ffe600, #7dff3a 30%, #20c4ff 60%, #a64dff 90%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(2px 2px 0 #1a1a1a) drop-shadow(4px 4px 0 rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,255,255,.5));
-  }
+  .gelbtn, .gelbtn:visited { display: block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; text-align: center; font-weight: 600;
+                             color: #fff; text-decoration: none; text-shadow: 0 1px 1px rgba(0,0,0,.4); border: 1px solid #05406e;
+                             background: linear-gradient(#8fe8ff, #1aa3e8 50%, #0a6fb8); box-shadow: inset 0 1px rgba(255,255,255,.7), 0 2px 6px rgba(0,0,0,.4); }
+  .gelbtn:hover { filter: brightness(1.12); }
   /* falling snow: two tiled dot layers drifting down at different speeds (one tile per loop, so it never jumps) */
-  .yuuri-scene::before, .yuuri-scene::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-  .yuuri-scene::before {
+  .snow { position: relative; overflow: hidden; }
+  .snow::before, .snow::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .snow::before {
     background-image: radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 60%), radial-gradient(2px 2px at 90px 70px, #fff 50%, transparent 60%),
                       radial-gradient(1.5px 1.5px at 140px 20px, #fff 50%, transparent 60%), radial-gradient(2px 2px at 50px 120px, #fff 50%, transparent 60%),
                       radial-gradient(1.5px 1.5px at 120px 140px, #fff 50%, transparent 60%), radial-gradient(2px 2px at 10px 95px, #fff 50%, transparent 60%);
-    background-size: 160px 160px; opacity: .85; animation: snowfall 9s linear infinite;
+    background-size: 160px 160px; opacity: .9; animation: snowfall 9s linear infinite;
   }
-  .yuuri-scene::after {
+  .snow::after {
     background-image: radial-gradient(3px 3px at 40px 60px, #fff 50%, transparent 60%), radial-gradient(4px 4px at 170px 30px, #fff 50%, transparent 60%),
                       radial-gradient(3px 3px at 110px 170px, #fff 50%, transparent 60%), radial-gradient(3.5px 3.5px at 200px 120px, #fff 50%, transparent 60%);
-    background-size: 230px 230px; opacity: .9; filter: blur(.6px); animation: snowfall-big 14s linear infinite;
+    background-size: 230px 230px; filter: blur(.6px); animation: snowfall-big 14s linear infinite;
   }
   @keyframes snowfall { to { background-position: 0 160px; } }
   @keyframes snowfall-big { to { background-position: 230px 230px; } }
+
+  /* "hi" popup in the corner, like the one on the Sab Wiki userpage */
+  .peek {
+    position: fixed; right: 16px; bottom: 60px; z-index: 45; width: 230px; overflow: hidden; border-radius: 10px; color: var(--text);
+    background: rgba(255,255,255,.1); border: 1px solid var(--edge);
+    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 12px 30px rgba(0,0,0,.5), 0 0 22px var(--glow), inset 0 1px 0 rgba(255,255,255,.3);
+    animation: peek-in .6s 1s ease-out backwards;
+  }
+  .peek[hidden] { display: none; }
+  @keyframes peek-in { from { opacity: 0; transform: translateY(30px) scale(.95); } }
+  .peek-title { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 12px;
+                font-weight: 600; text-shadow: 0 0 8px var(--glow); border-bottom: 1px solid rgba(255,255,255,.14);
+                background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.03)); }
+  .peek-x { all: unset; width: 34px; height: 16px; display: grid; place-items: center; border-radius: 4px; cursor: pointer; font-size: 10px; color: #fff;
+            border: 1px solid rgba(0,0,0,.45); background: linear-gradient(#f5a593, #d8452f 50%, #b72b18); box-shadow: inset 0 1px rgba(255,255,255,.55); }
+  .peek-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .peek-pic { margin: 8px 8px 0; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); }
+  .peek-pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .peek p { margin: 6px 8px 9px; text-align: center; font-weight: 600; }
+  @media (max-width: 720px) { .peek { width: 170px; right: 8px; font-size: 13px; } }
+
   .positions { list-style: none; padding: 0 !important; }
   .positions li { padding: 4px 0; }
   .avatar { float: right; width: 110px; height: 110px; margin: 0 0 8px 14px; border-radius: 50%;
@@ -186,7 +182,23 @@
   .badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
   .badge:hover { background: rgba(255,255,255,.18); }
 
-  .player { display: block; width: 100%; height: 152px; border: 0; border-radius: 12px; box-shadow: 0 0 16px var(--glow); }
+  /* Aero music player */
+  .mp-top { display: flex; align-items: center; gap: 10px; }
+  .mp-cover { width: 56px; height: 56px; border-radius: 8px; flex: none; border: 1px solid rgba(255,255,255,.4); box-shadow: 0 0 14px var(--glow); }
+  .mp-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .mp-meta b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-meta small { color: #9fd6ea; }
+  .mp-bar { height: 8px; margin: 12px 0 4px; border-radius: 999px; cursor: pointer; overflow: hidden;
+            background: rgba(0,20,40,.6); border: 1px solid rgba(120,220,255,.35); box-shadow: inset 0 1px 3px rgba(0,0,0,.6); }
+  .mp-bar span { display: block; height: 100%; width: 0; border-radius: inherit;
+                 background: linear-gradient(#bff6ff, #3cc4ff 50%, #0a7fd0); box-shadow: 0 0 8px #3cc4ff; }
+  .mp-time { display: flex; justify-content: space-between; font-size: 11px; color: #9fd6ea; }
+  .mp-ctrls { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 8px 0; }
+  .win .mp-ctrls button { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; font-size: 13px; border-radius: 50%; }
+  .win .mp-ctrls .mp-play { width: 46px; height: 46px; font-size: 18px; box-shadow: inset 0 1px rgba(255,255,255,.7), 0 0 16px rgba(60,196,255,.8); }
+  .mp-vol { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .mp-vol input { flex: 1; accent-color: #3cc4ff; }
+  .mp-link, .mp-link:visited { display: block; margin-top: 6px; font-size: 11px; text-align: center; color: #9fd6ea; }
   #court { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); cursor: none; touch-action: none; }
 
   /* Windows 7-style glass taskbar */
@@ -212,7 +224,7 @@
   ::selection { background: #3cc4ff; color: #021; }
 
   @media (prefers-reduced-motion: reduce) {
-    .bubbles span, .win, .yuuri-scene::before, .yuuri-scene::after { animation: none; }
+    .bubbles span, .win, .snow::before, .snow::after, .peek { animation: none; }
   }
 </style>
 </head>
@@ -240,31 +252,43 @@
         <li><a href="#stats">stats</a></li>
         <li><a href="#about">about me</a></li>
         <li><a href="#positions">positions</a></li>
-        <li><a href="#yuuri">the yuuri</a></li>
         <li><a href="#discordcard">discord</a></li>
         <li><a href="#meimei">meimei gallery</a></li>
         <li><a href="#interests">interests</a></li>
         <li><a href="#links">cool links</a></li>
-        <li><a href="#guestbook">guestbook</a></li>
         <li><a href="#rally">mini tennis</a></li>
+        <li><a href="#guestbook">guestbook</a></li>
       </ul></div>
     </section>
-    <section class="win retro" id="discordcard">
-      <h2>discord.exe</h2>
+    <section class="win" id="discordcard">
+      <h2>Discord</h2>
       <div class="body">
         <div class="discord" id="discord">
           <span class="pfp"><img src="images/meimei-paw.png" alt=""></span>
           <span class="dname"><b>pawserwaffe</b><small id="dstatus">discord</small></span>
         </div>
-        <a class="btn95" href="https://discord.com/users/970788026592677938" target="_blank" rel="noopener">view profile</a>
+        <a class="gelbtn" href="https://discord.com/users/970788026592677938" target="_blank" rel="noopener">view profile</a>
       </div>
     </section>
     <section class="win" id="music">
       <h2>Music 🎵</h2>
       <div class="body">
-        <iframe class="player" title="Spotify player: Digital Love by Daft Punk" loading="lazy"
-                src="https://open.spotify.com/embed/track/2VEZx7NWsZ1D0eJ4uv5Fym?utm_source=generator&amp;theme=0"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <div class="mp">
+          <div class="mp-top">
+            <img class="mp-cover" src="https://i.scdn.co/image/ab67616d00001e021e81bff9807a9e629fce5ade" alt="Discovery album cover">
+            <div class="mp-meta"><b id="mpTitle">Digital Love</b><small id="mpArtist">Daft Punk</small></div>
+          </div>
+          <div class="mp-bar" id="mpBar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mpFill"></span></div>
+          <div class="mp-time"><span id="mpCur">0:00</span><span id="mpDur">0:30</span></div>
+          <div class="mp-ctrls">
+            <button type="button" id="mpPrev" aria-label="Previous song">⏮</button>
+            <button type="button" id="mpPlay" class="mp-play" aria-label="Play">▶</button>
+            <button type="button" id="mpNext" aria-label="Next song">⏭</button>
+          </div>
+          <label class="mp-vol">🔊 <input type="range" id="mpVol" min="0" max="1" step="0.05" value="0.5" aria-label="Volume"></label>
+          <a class="mp-link" id="mpLink" href="https://open.spotify.com/track/2VEZx7NWsZ1D0eJ4uv5Fym" target="_blank" rel="noopener">short previews · play full song on Spotify</a>
+          <audio id="mpAudio" preload="auto"></audio>
+        </div>
       </div>
     </section>
     <section class="win">
@@ -287,12 +311,14 @@
 
   <div>
     <section class="win" id="stats">
-      <h2>Stats</h2>
+      <h2>🎾 Tennis betting stats</h2>
       <div class="body stats">
         <!-- counter numbers are plain text: change them with edit.html -->
         <div><p>return</p><span class="counter">346x</span></div>
         <div><p>bets</p><span class="counter">23</span></div>
+        <div><p>wins</p><span class="counter">22</span></div>
         <div><p>losses</p><span class="counter">1</span></div>
+        <div><p>win rate</p><span class="counter">95.7%</span></div>
       </div>
     </section>
 
@@ -315,16 +341,6 @@
         <li>🎾 <b>Co-Founder</b> @ Nostradamus Tennis Algorithms</li>
         <li>🛡️ <b>Mod</b> @ <a href="https://stealabrainrot.fandom.com/wiki/User:DarknessoDragonz">Sab Wiki</a> (2k+)</li>
       </ul></div>
-    </section>
-
-    <section class="win" id="yuuri">
-      <h2>THE Yuuri ❄️</h2>
-      <div class="body yuuri-scene">
-        <a class="yuuri-ring" href="https://stealabrainrot.fandom.com/wiki/User:DarknessoDragonz" target="_blank" rel="noopener" title="my Sab Wiki userpage">
-          <img src="https://static.wikia.nocookie.net/fcd7c114-3f00-43ca-b52a-0511a32c6edd/thumbnail/width/400/height/400" alt="Yuuri, my profile picture">
-        </a>
-        <span class="wordart" aria-hidden="true">THE Yuuri</span>
-      </div>
     </section>
 
     <section class="win" id="meimei">
@@ -364,13 +380,6 @@
       </div>
     </section>
 
-    <section class="win" id="guestbook">
-      <h2>Guestbook</h2>
-      <div class="body">
-        <p style="margin:0">No guestbook yet. Leave a note by emailing me or opening an issue on my GitHub!</p>
-      </div>
-    </section>
-
     <section class="win" id="rally">
       <h2>Mini tennis</h2>
       <div class="body">
@@ -380,8 +389,29 @@
         <p style="margin:8px 0 0" id="score" role="status"></p>
       </div>
     </section>
+
+    <section class="win" id="guestbook">
+      <h2>Guestbook ✍️</h2>
+      <div class="body">
+        <p style="margin:0 0 10px">Sign my guestbook! Log in with GitHub to leave a message or a reaction.</p>
+        <!-- giscus: messages are stored as a GitHub Discussion in this repo -->
+        <script src="https://giscus.app/client.js"
+                data-repo="Pawserwaffe/Pawserwaffe.github.io" data-repo-id="R_kgDOWE0hHA"
+                data-category="Announcements" data-category-id="DIC_kwDOWE0hHM4DMiK0"
+                data-mapping="specific" data-term="Guestbook" data-strict="1"
+                data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top"
+                data-theme="transparent_dark" data-lang="en" data-loading="lazy"
+                crossorigin="anonymous" async></script>
+      </div>
+    </section>
   </div>
 </main>
+
+<aside class="peek" id="peek" aria-label="hi">
+  <div class="peek-title">hi <button class="peek-x" id="peekClose" type="button" aria-label="Close">✕</button></div>
+  <div class="peek-pic snow"><img src="images/yuuri-peak.webp" alt="Yuuri from Girls' Last Tour looking up"></div>
+  <p>Is my userpage peak 🥲</p>
+</aside>
 
 <nav class="taskbar" aria-label="taskbar">
   <a class="start" href="#top" aria-label="back to top">🐾</a>
@@ -390,6 +420,7 @@
   <a href="#meimei">Meimei</a>
   <a href="#links">Links</a>
   <a href="#rally">Mini tennis</a>
+  <a href="#guestbook">Guestbook</a>
   <button class="restore" id="restore" type="button" hidden></button>
   <span class="tray" id="clock">--:--:--</span>
 </nav>
@@ -544,6 +575,55 @@
     };
     refresh(); setInterval(refresh, 30000);
   }
+
+  // "hi" popup close
+  document.getElementById("peekClose").onclick = () => document.getElementById("peek").hidden = true;
+
+  // Aero music player: Spotify short previews, tries to start on load
+  const tracks = [
+    { title: "Digital Love", artist: "Daft Punk", id: "2VEZx7NWsZ1D0eJ4uv5Fym", src: "https://p.scdn.co/mp3-preview/dd838fe44ae6dc31630102a7ecc350f14356f8ec.mp3" },
+    { title: "Something About Us", artist: "Daft Punk", id: "1NeLwFETswx8Fzxl2AFl91", src: "https://p.scdn.co/mp3-preview/7ff6558ab95f5c7c1794ff493660e52ec2ca225e.mp3" },
+    { title: "Veridis Quo", artist: "Daft Punk", id: "2LD2gT7gwAurzdQDQtILds", src: "https://p.scdn.co/mp3-preview/58d8089f7e9d99a8d64702c393e038e67ef74c6d.mp3" }
+  ];
+  const au = document.getElementById("mpAudio"), playBtn = document.getElementById("mpPlay"), bar = document.getElementById("mpBar");
+  const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
+  let track = 0;
+  function loadTrack(i, autoplay) {
+    track = (i + tracks.length) % tracks.length;
+    const t = tracks[track];
+    au.src = t.src;
+    document.getElementById("mpTitle").textContent = t.title;
+    document.getElementById("mpArtist").textContent = t.artist;
+    document.getElementById("mpLink").href = `https://open.spotify.com/track/${t.id}`;
+    if (autoplay) au.play().catch(() => {});
+  }
+  playBtn.onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
+  document.getElementById("mpPrev").onclick = () => loadTrack(track - 1, true);
+  document.getElementById("mpNext").onclick = () => loadTrack(track + 1, true);
+  au.onplay = () => { playBtn.textContent = "⏸"; playBtn.setAttribute("aria-label", "Pause"); };
+  au.onpause = () => { playBtn.textContent = "▶"; playBtn.setAttribute("aria-label", "Play"); };
+  au.onended = () => loadTrack(track + 1, true);
+  au.ontimeupdate = () => {
+    const pct = au.duration ? au.currentTime / au.duration * 100 : 0;
+    document.getElementById("mpFill").style.width = pct + "%";
+    bar.setAttribute("aria-valuenow", Math.round(pct));
+    document.getElementById("mpCur").textContent = fmt(au.currentTime);
+    document.getElementById("mpDur").textContent = fmt(au.duration);
+  };
+  bar.onclick = e => { const r = bar.getBoundingClientRect(); if (au.duration) au.currentTime = (e.clientX - r.left) / r.width * au.duration; };
+  const vol = document.getElementById("mpVol");
+  au.volume = vol.value;
+  vol.oninput = () => au.volume = vol.value;
+  document.querySelector("#music .close").addEventListener("click", () => au.pause());
+  loadTrack(0, false);
+  // browsers block sound until the visitor interacts, so if autoplay is refused, start on their first click or key press
+  au.play().catch(() => {
+    const kick = e => {
+      removeEventListener("pointerdown", kick, true); removeEventListener("keydown", kick, true);
+      if (!e.target.closest(".mp-ctrls") && au.paused) au.play().catch(() => {});
+    };
+    addEventListener("pointerdown", kick, true); addEventListener("keydown", kick, true);
+  });
 </script>
 </body>
 </html>
