@@ -63,7 +63,6 @@
 
   .counter { font: 16px "Press Start 2P", monospace; background: #000; color: var(--lime);
              padding: 6px; display: inline-block; letter-spacing: 4px; border: 2px inset #888; }
-  .counter.loss { color: #ff4040; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; text-align: center; }
   .stats p { margin: 0 0 4px; }
   .badges { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -135,9 +134,9 @@
       <h2>stats.exe</h2>
       <div class="body stats">
         <!-- counter numbers are plain text: change them with edit.html -->
-        <div><p>tennis betting profit</p><span class="counter" id="profit">$0.00</span></div>
-        <div><p>bets placed</p><span class="counter">0</span></div>
-        <div><p>win rate</p><span class="counter">0%</span></div>
+        <div><p>return</p><span class="counter">346x</span></div>
+        <div><p>bets</p><span class="counter">23</span></div>
+        <div><p>losses</p><span class="counter">1</span></div>
       </div>
     </section>
 
@@ -202,9 +201,6 @@
   localStorage.setItem("visits", n);
   document.getElementById("count").textContent = String(n).padStart(6, "0");
   document.getElementById("year").textContent = new Date().getFullYear();
-  // show a loss in red when the profit text starts with a minus sign
-  const profit = document.getElementById("profit");
-  if (/^\s*[-−]/.test(profit.textContent)) profit.classList.add("loss");
   // clock.exe
   const clock = document.getElementById("clock");
   const tick = () => clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
