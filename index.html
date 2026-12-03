@@ -71,11 +71,13 @@
     font: 600 14px "Segoe UI", system-ui, sans-serif; color: #eafcff; text-shadow: 0 0 8px var(--glow);
     background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.03)); border-bottom: 1px solid rgba(255,255,255,.14);
   }
-  .win h2::after {
-    content: "✕"; width: 40px; height: 18px; display: grid; place-items: center; border-radius: 4px;
-    font-size: 11px; color: #fff; border: 1px solid rgba(0,0,0,.45);
+  .win h2 .close {
+    all: unset; flex: none; width: 40px; height: 18px; display: grid; place-items: center; border-radius: 4px; cursor: pointer;
+    font-size: 11px; color: #fff; border: 1px solid rgba(0,0,0,.45); text-shadow: none;
     background: linear-gradient(#f5a593, #d8452f 50%, #b72b18); box-shadow: inset 0 1px rgba(255,255,255,.55);
   }
+  .win h2 .close:hover { background: linear-gradient(#ffb8a8, #ee5a42 50%, #cc3a24); box-shadow: inset 0 1px rgba(255,255,255,.6), 0 0 10px #ff6a4d; }
+  .win h2 .close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .win .body { padding: 12px 16px; }
   .win ul { margin: 0; padding-left: 20px; }
   .win b { color: #9ff0ff; }
@@ -102,6 +104,20 @@
   .win button:hover { filter: brightness(1.12); }
   .win button:active { filter: brightness(.9); }
 
+  .flag { height: 1em; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
+  .discord, .discord:visited {
+    display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 3px 3px; border-radius: 999px; text-decoration: none;
+    color: var(--text); background: rgba(88,101,242,.25); border: 1px solid rgba(140,158,255,.5); box-shadow: 0 0 14px -4px #8c9eff;
+  }
+  .discord:hover { background: rgba(88,101,242,.4); }
+  .discord small { color: #b9c3ff; }
+  .pfp { position: relative; width: 28px; height: 28px; flex: none; }
+  .pfp img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+  .discord[data-status] .pfp::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px;
+                                      border-radius: 50%; border: 2px solid #1b2350; background: #747f8d; }
+  .discord[data-status="online"] .pfp::after { background: #3ba55d; }
+  .discord[data-status="idle"] .pfp::after { background: #faa81a; }
+  .discord[data-status="dnd"] .pfp::after { background: #ed4245; }
   .avatar { float: right; width: 110px; height: 110px; margin: 0 0 8px 14px; border-radius: 50%;
             object-fit: cover; object-position: 50% 25%; border: 3px solid rgba(255,255,255,.6); box-shadow: 0 0 18px var(--glow); }
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 10px; }
@@ -137,6 +153,9 @@
   .taskbar .start { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; font-size: 18px;
                     border: 1px solid rgba(0,0,0,.5); background: radial-gradient(circle at 50% 30%, #d9ffff 0, #3cc4ff 32%, #0a5aa8 70%, #06305f);
                     box-shadow: inset 0 1px rgba(255,255,255,.7), 0 0 12px rgba(60,196,255,.7); }
+  .taskbar .restore { flex: none; font: 13px "Segoe UI", system-ui, sans-serif; color: #eafcff; cursor: pointer; padding: 6px 14px;
+                      border-radius: 5px; border: 1px solid rgba(255,140,110,.6); background: linear-gradient(rgba(255,120,90,.35), rgba(160,40,20,.35)); }
+  .taskbar .restore[hidden] { display: none; }
   .tray { margin-left: auto; flex: none; padding: 0 10px; font-size: 13px; color: #eafcff; white-space: nowrap; }
 
   footer { text-align: center; font-size: 13px; color: rgba(230,246,255,.6); padding-bottom: 20px; }
@@ -220,6 +239,13 @@
         <img class="avatar" src="images/meimei-paw.png" alt="Meimei the snow leopard raising a paw">
         <p>Heya, I'm <b>Pawser</b>! 🌐</p>
         <p>You might also know me as <b>Darknesso</b>, <b>Yuuri</b> or <b>Meimei</b>, depending on where we met.</p>
+        <p>I'm <img class="flag" src="https://flagcdn.com/cn.svg" alt="China"> × <img class="flag" src="https://flagcdn.com/us.svg" alt="USA"></p>
+        <p>Discord:
+          <a class="discord" id="discord" href="https://discord.com" target="_blank" rel="noopener">
+            <span class="pfp"><img src="images/meimei-paw.png" alt=""></span>
+            <span>pawserwaffe</span><small>discord</small>
+          </a>
+        </p>
         <p>Welcome to my little corner of the internet. Make yourself at home!</p>
         <p>Current mood: <i>probably sleeping 💤</i> &nbsp;|&nbsp; Now playing: <i>Daft Punk – Digital Love</i></p>
       </div>
@@ -288,6 +314,7 @@
   <a href="#meimei">Meimei</a>
   <a href="#links">Links</a>
   <a href="#rally">Mini tennis</a>
+  <button class="restore" id="restore" type="button" hidden></button>
   <span class="tray" id="clock">--:--:--</span>
 </nav>
 
@@ -388,6 +415,45 @@
   });
   cv.addEventListener("keyup", e => keys[e.key] = false);
   draw(); showScore();
+
+  // closable windows: ✕ hides a window, the taskbar's restore button (or any link to it) brings it back
+  const restore = document.getElementById("restore");
+  function updateRestore() {
+    const n = document.querySelectorAll(".win[hidden]").length;
+    restore.hidden = !n;
+    restore.textContent = `↺ restore ${n} window${n > 1 ? "s" : ""}`;
+  }
+  document.querySelectorAll(".win h2").forEach(h => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "close"; b.textContent = "✕";
+    b.setAttribute("aria-label", "Close " + h.textContent.trim());
+    b.onclick = () => { h.parentElement.hidden = true; updateRestore(); };
+    h.append(b);
+  });
+  restore.onclick = () => { document.querySelectorAll(".win[hidden]").forEach(w => w.hidden = false); updateRestore(); };
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    const target = a && document.getElementById(a.getAttribute("href").slice(1));
+    if (target && target.hidden) { target.hidden = false; updateRestore(); }
+  });
+
+  // Discord pill: live avatar + status from Lanyard (api.lanyard.rest).
+  // Needs your numeric Discord user ID, and you must be in the Lanyard Discord server (discord.gg/lanyard).
+  const DISCORD_ID = "";
+  if (DISCORD_ID) {
+    const pill = document.getElementById("discord");
+    pill.href = `https://discord.com/users/${DISCORD_ID}`;
+    const refresh = async () => {
+      try {
+        const { data } = await (await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`)).json();
+        const u = data.discord_user;
+        if (u.avatar) pill.querySelector(".pfp img").src =
+          `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=64`;
+        pill.dataset.status = data.discord_status;
+      } catch { /* Lanyard down or ID not tracked: keep the Meimei fallback */ }
+    };
+    refresh(); setInterval(refresh, 60000);
+  }
 </script>
 </body>
 </html>
