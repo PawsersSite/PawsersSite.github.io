@@ -110,7 +110,9 @@
     color: var(--text); background: rgba(88,101,242,.25); border: 1px solid rgba(140,158,255,.5); box-shadow: 0 0 14px -4px #8c9eff;
   }
   .discord:hover { background: rgba(88,101,242,.4); }
-  .discord small { color: #b9c3ff; }
+  .dname { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .discord small { display: block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b9c3ff; }
+  .discord small img { height: 1.1em; vertical-align: -3px; }
   .pfp { position: relative; width: 28px; height: 28px; flex: none; }
   .pfp img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
   .discord[data-status] .pfp::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px;
@@ -241,9 +243,9 @@
         <p>You might also know me as <b>Darknesso</b>, <b>Yuuri</b> or <b>Meimei</b>, depending on where we met.</p>
         <p>I'm <img class="flag" src="https://flagcdn.com/cn.svg" alt="China"> × <img class="flag" src="https://flagcdn.com/us.svg" alt="USA"></p>
         <p>Discord:
-          <a class="discord" id="discord" href="https://discord.com" target="_blank" rel="noopener">
+          <a class="discord" id="discord" href="https://discord.com/users/970788026592677938" target="_blank" rel="noopener">
             <span class="pfp"><img src="images/meimei-paw.png" alt=""></span>
-            <span>pawserwaffe</span><small>discord</small>
+            <span class="dname"><span>pawserwaffe</span><small id="dstatus">discord</small></span>
           </a>
         </p>
         <p>Welcome to my little corner of the internet. Make yourself at home!</p>
@@ -280,7 +282,7 @@
       <div class="body">
         <div class="badges">
           <a class="badge" style="--c:#ffb347" href="https://stealabrainrot.fandom.com/">steal a brainrot wiki</a>
-          <a class="badge" style="--c:#8c9eff" href="https://discord.com">discord</a>
+          <a class="badge" style="--c:#8c9eff" href="https://discord.com/users/970788026592677938">discord</a>
           <a class="badge" style="--c:#e0e0e0" href="https://github.com/Pawserwaffe">github</a>
           <a class="badge" style="--c:#ff7043" href="https://www.reddit.com">reddit</a>
           <a class="badge" style="--c:#9cff8a" href="https://archive.org">archive.org</a>
@@ -439,10 +441,10 @@
 
   // Discord pill: live avatar + status from Lanyard (api.lanyard.rest).
   // Needs your numeric Discord user ID, and you must be in the Lanyard Discord server (discord.gg/lanyard).
-  const DISCORD_ID = "";
+  const DISCORD_ID = "970788026592677938";
+  const STATUS_NAMES = { online: "online", idle: "idle", dnd: "do not disturb", offline: "offline" };
   if (DISCORD_ID) {
-    const pill = document.getElementById("discord");
-    pill.href = `https://discord.com/users/${DISCORD_ID}`;
+    const pill = document.getElementById("discord"), line = document.getElementById("dstatus");
     const refresh = async () => {
       try {
         const { data } = await (await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`)).json();
@@ -450,9 +452,23 @@
         if (u.avatar) pill.querySelector(".pfp img").src =
           `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=64`;
         pill.dataset.status = data.discord_status;
-      } catch { /* Lanyard down or ID not tracked: keep the Meimei fallback */ }
+        // status line: "do not disturb · <emoji> custom text". textContent only: the custom text is user-typed
+        line.textContent = STATUS_NAMES[data.discord_status] || data.discord_status;
+        const custom = data.activities.find(a => a.type === 4);
+        if (custom && (custom.state || custom.emoji)) {
+          line.append(" · ");
+          if (custom.emoji?.id) {
+            const img = document.createElement("img");
+            img.src = `https://cdn.discordapp.com/emojis/${custom.emoji.id}.${custom.emoji.animated ? "gif" : "png"}?size=32`;
+            img.alt = custom.emoji.name;
+            line.append(img, " ");
+          } else if (custom.emoji?.name) line.append(custom.emoji.name + " ");
+          if (custom.state) line.append(custom.state);
+        }
+        pill.title = line.textContent;
+      } catch { /* Lanyard down or not tracking this account yet: keep the Meimei fallback */ }
     };
-    refresh(); setInterval(refresh, 60000);
+    refresh(); setInterval(refresh, 30000);
   }
 </script>
 </body>
