@@ -74,6 +74,10 @@
   .construction span { background: #ffd400; padding: 2px 6px; }
   footer { text-align: center; font-size: 18px; padding-bottom: 24px; color: #aaa; }
 
+  #court { display: block; width: 100%; height: auto; border: 2px inset #888; cursor: none; touch-action: none; }
+  .win button { font: 18px "VT323", monospace; background: var(--win); border: 2px outset #fff; padding: 2px 12px; cursor: pointer; }
+  .win button:active { border-style: inset; }
+
   @media (prefers-reduced-motion: reduce) {
     .blink, .marquee span { animation: none; }
     .marquee span { padding-left: 0; }
@@ -96,6 +100,7 @@
       <h2>nav.exe</h2>
       <div class="body"><ul>
         <li><a href="#stats">stats</a></li>
+        <li><a href="#rally">mini tennis</a></li>
         <li><a href="#about">about me</a></li>
         <li><a href="#interests">interests</a></li>
         <li><a href="#links">cool links</a></li>
@@ -111,6 +116,17 @@
         <p style="margin:6px 0 0">times!</p>
       </div>
     </section>
+    <section class="win">
+      <h2>clock.exe</h2>
+      <div class="body" style="text-align:center"><span class="counter" id="clock">--:--:--</span></div>
+    </section>
+    <section class="win">
+      <h2>coin_fact.txt</h2>
+      <div class="body">
+        <p id="coinfact" style="margin:0 0 8px">🪙 loading a coin fact…</p>
+        <button id="nextfact" type="button">another one</button>
+      </div>
+    </section>
     <div class="construction"><span>UNDER CONSTRUCTION</span></div>
   </aside>
 
@@ -122,6 +138,16 @@
         <div><p>tennis betting profit</p><span class="counter" id="profit">$0.00</span></div>
         <div><p>bets placed</p><span class="counter">0</span></div>
         <div><p>win rate</p><span class="counter">0%</span></div>
+      </div>
+    </section>
+
+    <section class="win" id="rally">
+      <h2>rally.exe</h2>
+      <div class="body">
+        <p style="margin:0 0 6px">mini tennis vs the CPU 🎾 move with your mouse, finger or ↑/↓. click or press space to serve!</p>
+        <canvas id="court" width="480" height="270" tabindex="0"
+                aria-label="Mini tennis game. Move your paddle with the mouse or arrow keys. Click or press space to serve."></canvas>
+        <p style="margin:6px 0 0" id="score" role="status"></p>
       </div>
     </section>
 
@@ -179,6 +205,96 @@
   // show a loss in red when the profit text starts with a minus sign
   const profit = document.getElementById("profit");
   if (/^\s*[-−]/.test(profit.textContent)) profit.classList.add("loss");
+  // clock.exe
+  const clock = document.getElementById("clock");
+  const tick = () => clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
+  tick(); setInterval(tick, 1000);
+
+  // coin_fact.txt: a different fact each day, button cycles
+  const facts = [
+    "The US Mint struck its last circulating penny in November 2025, ending more than 230 years of one-cent coins.",
+    "A 1933 Double Eagle gold coin sold for $18.9 million in 2021, a record for a single coin.",
+    "Some of the first coins ever were made in Lydia (modern Turkey) around 600 BC, from electrum, a natural gold-silver mix.",
+    "The ridges on a coin's edge (reeding) were invented to stop people shaving precious metal off it.",
+    "The 1804 silver dollar, the \"King of American Coins\", was actually struck in 1834.",
+    "Canada's $1 coin is the \"loonie\" because of the loon on it, so the $2 coin became the \"toonie\".",
+    "A \"mule\" is a coin struck with two dies that were never meant to go together. Collectors love them.",
+    "Coins are graded on the Sheldon scale from 1 to 70. A 70 is a flawless coin.",
+    "\"Numismatics\" comes from the Greek \"nomisma\", meaning coin or current money."
+  ];
+  let fact = Math.floor(Date.now() / 864e5) % facts.length;
+  const showFact = () => document.getElementById("coinfact").textContent = "🪙 " + facts[fact];
+  showFact();
+  document.getElementById("nextfact").onclick = () => { fact = (fact + 1) % facts.length; showFact(); };
+
+  // rally.exe: pong with tennis scoring
+  function tennisScore(you, cpu) {
+    const names = ["0", "15", "30", "40"];
+    if (you >= 3 && cpu >= 3) return you === cpu ? "deuce" : you > cpu ? "advantage you" : "advantage cpu";
+    return `you ${names[you]} – ${names[cpu]} cpu`;
+  }
+  const gameWon = (a, b) => a >= 4 && a - b >= 2;
+  console.assert(tennisScore(0, 0) === "you 0 – 0 cpu" && tennisScore(2, 1) === "you 30 – 15 cpu" &&
+    tennisScore(3, 3) === "deuce" && tennisScore(5, 4) === "advantage you" && tennisScore(3, 4) === "advantage cpu" &&
+    gameWon(4, 2) && !gameWon(4, 3) && gameWon(6, 4) && !gameWon(3, 0), "tennis scoring");
+
+  const cv = document.getElementById("court"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+  const PH = 50, PW = 8, R = 5;
+  let you = 0, cpu = 0, gYou = 0, gCpu = 0, py = H / 2, cy = H / 2, ball = null;
+  const keys = {};
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const showScore = msg => document.getElementById("score").textContent =
+    (msg ? msg + " · " : "") + tennisScore(you, cpu) + ` · games ${gYou}–${gCpu}`;
+
+  function draw() {
+    g.fillStyle = "#2e7d32"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(4, 4, W - 8, H - 8);
+    g.setLineDash([6, 6]); g.beginPath(); g.moveTo(W / 2, 4); g.lineTo(W / 2, H - 4); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#fff"; g.fillRect(12, py - PH / 2, PW, PH); g.fillRect(W - 20, cy - PH / 2, PW, PH);
+    if (ball) { g.fillStyle = "#e6ff3a"; g.beginPath(); g.arc(ball.x, ball.y, R, 0, 7); g.fill(); }
+    else { g.font = "22px VT323, monospace"; g.textAlign = "center"; g.fillText("click or press space to serve", W / 2, H / 2 - 30); }
+  }
+  function point(youWon) {
+    youWon ? you++ : cpu++;
+    let msg = youWon ? "point you" : "point cpu";
+    if (gameWon(you, cpu) || gameWon(cpu, you)) {
+      msg = you > cpu ? "GAME YOU! 🎾" : "game cpu";
+      you > cpu ? gYou++ : gCpu++;
+      you = cpu = 0;
+    }
+    ball = null; showScore(msg);
+  }
+  function step() {
+    const b = ball, hit = padY => Math.abs(b.y - padY) < PH / 2 + R;
+    if (keys.ArrowUp) py -= 6;
+    if (keys.ArrowDown) py += 6;
+    py = clamp(py, PH / 2, H - PH / 2);
+    cy = clamp(cy + clamp(b.y - cy, -3.2, 3.2), PH / 2, H - PH / 2); // capped speed so the CPU is beatable
+    b.x += b.vx; b.y += b.vy;
+    if (b.y < R || b.y > H - R) { b.vy = -b.vy; b.y = clamp(b.y, R, H - R); }
+    // speed is capped at 11 so the ball can't skip past a paddle in one frame
+    if (b.vx < 0 && b.x - R < 12 + PW && b.x > 12 && hit(py)) { b.vx = Math.min(11, -b.vx * 1.06); b.vy += (b.y - py) / 8; }
+    if (b.vx > 0 && b.x + R > W - 20 && b.x < W - 12 && hit(cy)) { b.vx = -Math.min(11, b.vx * 1.06); b.vy += (b.y - cy) / 8; }
+    if (b.x < 0) point(false); else if (b.x > W) point(true);
+  }
+  function loop() { step(); draw(); if (ball) requestAnimationFrame(loop); }
+  function serve() {
+    if (ball) return;
+    ball = { x: W / 2, y: H / 2, vx: 4, vy: Math.random() * 4 - 2 };
+    requestAnimationFrame(loop);
+  }
+  cv.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect();
+    py = clamp((e.clientY - r.top) * H / r.height, PH / 2, H - PH / 2);
+    if (!ball) draw();
+  });
+  cv.addEventListener("pointerdown", () => { cv.focus(); serve(); });
+  cv.addEventListener("keydown", e => {
+    if (["ArrowUp", "ArrowDown", " "].includes(e.key)) e.preventDefault();
+    if (e.key === " ") serve(); else keys[e.key] = true;
+  });
+  cv.addEventListener("keyup", e => keys[e.key] = false);
+  draw(); showScore();
 </script>
 </body>
 </html>
