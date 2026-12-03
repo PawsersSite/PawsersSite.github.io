@@ -113,21 +113,22 @@
                   background: linear-gradient(90deg, #000080, #1084d0); }
   .win.retro h2 .close { width: 18px; height: 16px; border-radius: 0; color: #000; font-weight: bold; box-shadow: none;
                          background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
-  .win.retro .body { font: 14px/1.4 "Courier New", monospace; }
+  .win.retro .body { font: 15px/1.4 "Courier New", monospace; }
   .win.retro b { color: #000080; }
-  .discord { display: flex; align-items: center; gap: 10px; padding: 8px; background: #fff;
-             border: 2px solid; border-color: #404040 #fff #fff #404040; }
-  .dname { display: flex; flex-direction: column; min-width: 0; }
-  .discord small { color: #333; overflow-wrap: anywhere; }
+  .discord { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 10px; text-align: center;
+             background: #fff; border: 2px solid; border-color: #404040 #fff #fff #404040; }
+  .dname { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .dname b { font-size: 18px; }
+  .discord small { font-size: 14px; color: #333; overflow-wrap: anywhere; }
   .discord small img { height: 1.1em; vertical-align: -3px; }
-  .pfp { position: relative; width: 48px; height: 48px; flex: none; }
+  .pfp { position: relative; width: 96px; height: 96px; flex: none; }
   .pfp img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
-  .discord[data-status] .pfp::after { content: ""; position: absolute; right: 0; bottom: 0; width: 13px; height: 13px;
-                                      border-radius: 50%; border: 2px solid #fff; background: #747f8d; }
+  .discord[data-status] .pfp::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 20px; height: 20px;
+                                      border-radius: 50%; border: 3px solid #fff; background: #747f8d; }
   .discord[data-status="online"] .pfp::after { background: #3ba55d; }
   .discord[data-status="idle"] .pfp::after { background: #faa81a; }
   .discord[data-status="dnd"] .pfp::after { background: #ed4245; }
-  .btn95, .btn95:visited { display: inline-block; margin-top: 10px; padding: 3px 12px; color: #000; text-decoration: none;
+  .btn95, .btn95:visited { display: block; margin-top: 10px; padding: 6px 12px; text-align: center; font-weight: bold; color: #000; text-decoration: none;
                            background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
   .btn95:active { border-color: #404040 #fff #fff #404040; }
   .positions { list-style: none; padding: 0 !important; }
@@ -276,7 +277,7 @@
       <div class="body"><ul class="positions">
         <li>🚀 <b>Founder</b> @ Free LLM Stack</li>
         <li>🎾 <b>Co-Founder</b> @ Nostradamus Tennis Algorithms</li>
-        <li>🛡️ <b>Mod</b> @ <a href="https://stealabrainrot.fandom.com/">Sab Wiki</a> (2k+)</li>
+        <li>🛡️ <b>Mod</b> @ <a href="https://stealabrainrot.fandom.com/wiki/User:DarknessoDragonz">Sab Wiki</a> (2k+)</li>
       </ul></div>
     </section>
 
@@ -479,11 +480,11 @@
         if (u.avatar) pill.querySelector(".pfp img").src =
           `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=64`;
         pill.dataset.status = data.discord_status;
-        // status line: "do not disturb · <emoji> custom text". textContent only: the custom text is user-typed
+        // status lines: "do not disturb", then "<emoji> custom text". textContent only: the custom text is user-typed
         line.textContent = STATUS_NAMES[data.discord_status] || data.discord_status;
         const custom = data.activities.find(a => a.type === 4);
         if (custom && (custom.state || custom.emoji)) {
-          line.append(" · ");
+          line.append(document.createElement("br")); // custom status on its own line
           if (custom.emoji?.id) {
             const img = document.createElement("img");
             img.src = `https://cdn.discordapp.com/emojis/${custom.emoji.id}.${custom.emoji.animated ? "gif" : "png"}?size=32`;
