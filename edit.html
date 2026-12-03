@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site editor</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 15px system-ui, sans-serif; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px;
+         background: #c0c0c0; border-bottom: 2px solid #404040; }
+  #login, #tools { display: contents; }
+  [hidden] { display: none !important; }
+  button { font: inherit; padding: 3px 10px; }
+  #save { font-weight: bold; }
+  #status { margin-left: auto; }
+  iframe { flex: 1; width: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <form id="login">
+    <label>GitHub token <input type="password" id="token" required autocomplete="off"></label>
+    <button>Open editor</button>
+    <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a token</a>
+  </form>
+  <span id="tools" hidden>
+    <button data-cmd="bold"><b>B</b></button>
+    <button data-cmd="italic"><i>I</i></button>
+    <button id="link">Link</button>
+    <button data-cmd="undo">Undo</button>
+    <button id="save">Save to live site</button>
+    <button id="logout">Forget token</button>
+  </span>
+  <span id="status" role="status"></span>
+</div>
+<!-- no allow-scripts: the page's own scripts (visit counter, year) must not run, or their output would be saved into the file -->
+<iframe id="page" sandbox="allow-same-origin" title="Editable copy of the site"></iframe>
+
+<script>
+  const API = "https://api.github.com/repos/Pawserwaffe/Pawserwaffe.github.io/contents/index.html";
+  const $ = id => document.getElementById(id);
+  const status = text => $("status").textContent = text;
+  const doc = () => $("page").contentDocument;
+  let token = sessionStorage.getItem("ghToken"), sha, dirty = false;
+
+  // GitHub sends file contents as base64 of UTF-8 bytes; atob/btoa alone break on emoji.
+  const toB64 = s => { let bin = ""; new TextEncoder().encode(s).forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+  const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+
+  async function gh(opts = {}) {
+    const r = await fetch(API, { cache: "no-store", ...opts,
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } });
+    if (r.ok) return r.json();
+    throw new Error(
+      r.status === 401 || r.status === 403 || r.status === 404 ? "GitHub rejected the token (check it can write this repo)" :
+      r.status === 409 ? "The site was changed somewhere else. Copy your edits, then reload." :
+      `GitHub error ${r.status}`);
+  }
+
+  async function load() {
+    status("loading…");
+    const file = await gh();
+    sha = file.sha;
+    $("page").onload = () => {
+      doc().designMode = "on";
+      doc().addEventListener("input", () => { dirty = true; status("unsaved changes"); });
+      status("click any text on the page to edit it");
+    };
+    $("page").srcdoc = fromB64(file.content);
+    $("login").hidden = true;
+    $("tools").hidden = false;
+  }
+
+  $("login").onsubmit = e => {
+    e.preventDefault();
+    token = $("token").value.trim();
+    sessionStorage.setItem("ghToken", token); // session only: gone when the tab closes
+    load().catch(err => { sessionStorage.removeItem("ghToken"); status(err.message); });
+  };
+
+  // keep the text selection inside the page when a toolbar button is clicked
+  $("tools").addEventListener("mousedown", e => e.target.closest("button") && e.preventDefault());
+  document.querySelectorAll("[data-cmd]").forEach(b => b.onclick = () => doc().execCommand(b.dataset.cmd));
+  $("link").onclick = () => {
+    const url = prompt("Link address (select some text first):", "https://");
+    if (url) doc().execCommand("createLink", false, url);
+  };
+
+  $("save").onclick = async () => {
+    status("saving…");
+    const html = "<!DOCTYPE html>\n" + doc().documentElement.outerHTML + "\n";
+    try {
+      const res = await gh({ method: "PUT", body: JSON.stringify({ message: "Edit site from editor", content: toB64(html), sha }) });
+      sha = res.content.sha;
+      dirty = false;
+      status("saved! the live site updates in about a minute");
+    } catch (err) { status(err.message); }
+  };
+
+  $("logout").onclick = () => { sessionStorage.removeItem("ghToken"); location.reload(); };
+  addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+  if (token) load().catch(err => { sessionStorage.removeItem("ghToken"); $("login").hidden = false; status(err.message); });
+</script>
+</body>
+</html>
