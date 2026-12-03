@@ -105,21 +105,33 @@
   .win button:active { filter: brightness(.9); }
 
   .flag { height: 1em; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
-  .discord, .discord:visited {
-    display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 3px 3px; border-radius: 999px; text-decoration: none;
-    color: var(--text); background: rgba(88,101,242,.25); border: 1px solid rgba(140,158,255,.5); box-shadow: 0 0 14px -4px #8c9eff;
-  }
-  .discord:hover { background: rgba(88,101,242,.4); }
-  .dname { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-  .discord small { display: block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b9c3ff; }
+  /* retro Win95 window (used for the Discord card) */
+  .win.retro { border-radius: 0; color: #000; background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+               -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 5px 5px 0 rgba(0,0,0,.5), 0 0 22px var(--glow); }
+  .win.retro::before { display: none; }
+  .win.retro h2 { font: bold 14px "Courier New", monospace; text-shadow: none; border: 0;
+                  background: linear-gradient(90deg, #000080, #1084d0); }
+  .win.retro h2 .close { width: 18px; height: 16px; border-radius: 0; color: #000; font-weight: bold; box-shadow: none;
+                         background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
+  .win.retro .body { font: 14px/1.4 "Courier New", monospace; }
+  .win.retro b { color: #000080; }
+  .discord { display: flex; align-items: center; gap: 10px; padding: 8px; background: #fff;
+             border: 2px solid; border-color: #404040 #fff #fff #404040; }
+  .dname { display: flex; flex-direction: column; min-width: 0; }
+  .discord small { color: #333; overflow-wrap: anywhere; }
   .discord small img { height: 1.1em; vertical-align: -3px; }
-  .pfp { position: relative; width: 28px; height: 28px; flex: none; }
+  .pfp { position: relative; width: 48px; height: 48px; flex: none; }
   .pfp img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
-  .discord[data-status] .pfp::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px;
-                                      border-radius: 50%; border: 2px solid #1b2350; background: #747f8d; }
+  .discord[data-status] .pfp::after { content: ""; position: absolute; right: 0; bottom: 0; width: 13px; height: 13px;
+                                      border-radius: 50%; border: 2px solid #fff; background: #747f8d; }
   .discord[data-status="online"] .pfp::after { background: #3ba55d; }
   .discord[data-status="idle"] .pfp::after { background: #faa81a; }
   .discord[data-status="dnd"] .pfp::after { background: #ed4245; }
+  .btn95, .btn95:visited { display: inline-block; margin-top: 10px; padding: 3px 12px; color: #000; text-decoration: none;
+                           background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
+  .btn95:active { border-color: #404040 #fff #fff #404040; }
+  .positions { list-style: none; padding: 0 !important; }
+  .positions li { padding: 4px 0; }
   .avatar { float: right; width: 110px; height: 110px; margin: 0 0 8px 14px; border-radius: 50%;
             object-fit: cover; object-position: 50% 25%; border: 3px solid rgba(255,255,255,.6); box-shadow: 0 0 18px var(--glow); }
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 10px; }
@@ -191,12 +203,24 @@
       <div class="body"><ul class="navlist">
         <li><a href="#stats">stats</a></li>
         <li><a href="#about">about me</a></li>
+        <li><a href="#positions">positions</a></li>
+        <li><a href="#discordcard">discord</a></li>
         <li><a href="#meimei">meimei gallery</a></li>
         <li><a href="#interests">interests</a></li>
         <li><a href="#links">cool links</a></li>
         <li><a href="#guestbook">guestbook</a></li>
         <li><a href="#rally">mini tennis</a></li>
       </ul></div>
+    </section>
+    <section class="win retro" id="discordcard">
+      <h2>discord.exe</h2>
+      <div class="body">
+        <div class="discord" id="discord">
+          <span class="pfp"><img src="images/meimei-paw.png" alt=""></span>
+          <span class="dname"><b>pawserwaffe</b><small id="dstatus">discord</small></span>
+        </div>
+        <a class="btn95" href="https://discord.com/users/970788026592677938" target="_blank" rel="noopener">view profile</a>
+      </div>
     </section>
     <section class="win" id="music">
       <h2>Music 🎵</h2>
@@ -241,16 +265,19 @@
         <img class="avatar" src="images/meimei-paw.png" alt="Meimei the snow leopard raising a paw">
         <p>Heya, I'm <b>Pawser</b>! 🌐</p>
         <p>You might also know me as <b>Darknesso</b>, <b>Yuuri</b> or <b>Meimei</b>, depending on where we met.</p>
-        <p>I'm <img class="flag" src="https://flagcdn.com/cn.svg" alt="China"> × <img class="flag" src="https://flagcdn.com/us.svg" alt="USA"></p>
-        <p>Discord:
-          <a class="discord" id="discord" href="https://discord.com/users/970788026592677938" target="_blank" rel="noopener">
-            <span class="pfp"><img src="images/meimei-paw.png" alt=""></span>
-            <span class="dname"><span>pawserwaffe</span><small id="dstatus">discord</small></span>
-          </a>
-        </p>
+        <p><img class="flag" src="https://flagcdn.com/cn.svg" alt="China"> × <img class="flag" src="https://flagcdn.com/us.svg" alt="USA"> = me!</p>
         <p>Welcome to my little corner of the internet. Make yourself at home!</p>
         <p>Current mood: <i>probably sleeping 💤</i> &nbsp;|&nbsp; Now playing: <i>Daft Punk – Digital Love</i></p>
       </div>
+    </section>
+
+    <section class="win" id="positions">
+      <h2>Positions</h2>
+      <div class="body"><ul class="positions">
+        <li>🚀 <b>Founder</b> @ Free LLM Stack</li>
+        <li>🎾 <b>Co-Founder</b> @ Nostradamus Tennis Algorithms</li>
+        <li>🛡️ <b>Mod</b> @ <a href="https://stealabrainrot.fandom.com/">Sab Wiki</a> (2k+)</li>
+      </ul></div>
     </section>
 
     <section class="win" id="meimei">
